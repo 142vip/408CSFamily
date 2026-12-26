@@ -2,12 +2,9 @@
 
 // 全站主题色
 :root {
-  // brand colors
-  // --c-brand: #3eaf7c;
-  // --c-brand-light: #4abf8a;
-
-  --c-brand: #4ce9ad;
-  --c-brand-light: #42b983;
+  // brand colors（与 config.scss 主题色 #6184e8 保持一致）
+  --c-brand: #6184e8;
+  --c-brand-light: #84a0f0;
 
   // background colors
   --c-bg: #ffffff;
@@ -77,6 +74,66 @@
   --homepage-width: 960px;
 }
 
+// 首页标题渐变：Hope 默认把主题色色相 +60°，蓝紫会偏向粉紫，这里改为同色系蓝紫渐变
+.vp-hero-title {
+  background-image: linear-gradient(120deg, #1f2a7a, #3d55c7 45%, #6184e8 100%);
+}
+
+[data-theme="dark"] .vp-hero-title {
+  background-image: linear-gradient(120deg, #a9bcff, #84a0f0 50%, #6184e8 100%);
+}
+
+// 蓝紫主题下主按钮改用深色文字，避免白字对比度不足
+.vp-hero-action.primary,
+.vp-page.not-found .action-button {
+  color: #0b1324;
+}
+
+// 首页主按钮：图标与文字垂直居中
+.vp-hero-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  .vp-icon {
+    flex-shrink: 0;
+    margin-inline-end: 0.35em;
+  }
+}
+
+// 首页功能卡片：图标与标题垂直居中、大小统一
+.vp-feature-title {
+  display: flex;
+  align-items: center;
+
+  .vp-icon {
+    flex-shrink: 0;
+    width: 1.2em;
+    height: 1.2em;
+    margin-inline-end: 0.4em;
+    font-size: 1em;
+    object-fit: contain;
+  }
+}
+
+// 去掉首页功能卡片 hover 时的 ➜ 箭头（Hope 默认样式 .vp-feature-item.link:hover::before，暂无配置项）
+.vp-feature-item.link:hover::before {
+  display: none;
+}
+
+// 导航栏下拉菜单：图标与文字垂直居中
+.vp-dropdown-title,
+.vp-dropdown .auto-link {
+  display: inline-flex;
+  align-items: center;
+
+  .vp-icon {
+    flex-shrink: 0;
+    margin-inline-end: 0.35em;
+    object-fit: contain;
+  }
+}
+
 // plugin-docsearch
 .DocSearch {
   --docsearch-primary-color: var(--c-brand);
@@ -125,4 +182,307 @@
 
   --search-item-text-color: var(--c-text-lighter);
   --search-item-focus-bg-color: var(--c-bg-light);
+}
+
+// 首页标题、按钮在窄屏下的排版
+@media (max-width: 480px) {
+  .vp-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+
+    .vp-hero-action {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+  }
+}
+
+// 页脚：备案、版权、协议与部署入口
+.vp-footer-wrapper {
+  gap: 0.25rem 1rem;
+}
+
+.site-footer-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  line-height: 1.7;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--vp-t-color, 0.3s ease);
+
+    &:hover {
+      color: var(--vp-c-accent);
+    }
+  }
+}
+
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.5rem;
+}
+
+.site-footer-divider {
+  color: var(--vp-c-text-subtle);
+  opacity: 0.6;
+}
+
+.site-footer-copyright {
+  margin: 0;
+  color: var(--vp-c-text-mute);
+}
+
+.site-footer-license {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.5rem;
+  line-height: 1.7;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--vp-t-color, 0.3s ease);
+
+    &:hover {
+      color: var(--vp-c-accent);
+    }
+  }
+}
+
+.site-deploy-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.site-deploy-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 999px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-mute);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  transition:
+    color var(--vp-t-color, 0.3s ease),
+    border-color var(--vp-t-color, 0.3s ease),
+    background-color var(--vp-t-color, 0.3s ease),
+    transform var(--vp-t-transform, 0.3s ease);
+
+  svg {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    border-color: var(--vp-c-accent);
+    background: var(--vp-c-bg);
+    color: var(--vp-c-accent);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+@media (max-width: 768px) {
+  .vp-footer-wrapper {
+    padding-block: 0.75rem;
+    padding-inline: 1rem;
+  }
+
+  .vp-footer,
+  .vp-copyright {
+    margin: 0.25rem 0;
+    font-size: 13px;
+  }
+
+  .site-deploy-link {
+    padding: 0.3rem 0.7rem;
+  }
+}
+
+// 选择题「查看答案」折叠块：主题色左边线 + 主题色摘要
+.hint-container.details {
+  border-inline-start: 3px solid var(--vp-c-accent);
+  border-radius: 6px;
+
+  > summary {
+    color: var(--vp-c-accent);
+    font-weight: 600;
+  }
+}
+
+// 选择题选项：点击作答，展开答案后对比正误
+.mcq-option {
+  position: relative;
+  display: block;
+  margin: 0.4rem 0;
+  padding: 0.45rem 0.75rem 0.45rem 2.5rem;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 6px;
+  background-color: var(--vp-c-bg-soft);
+  line-height: 1.7;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+
+  .mcq-key {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    background-color: var(--vp-c-border);
+    color: var(--vp-c-text-strong);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  &:hover {
+    border-color: var(--vp-c-accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--vp-c-accent);
+    outline-offset: 2px;
+  }
+
+  // 已选中的选项
+  &.is-selected {
+    border-color: var(--vp-c-accent);
+    background-color: var(--vp-c-brand-soft);
+
+    .mcq-key {
+      background-color: var(--vp-c-accent);
+      color: #fff;
+    }
+  }
+
+  // 展开答案后：正确答案标绿
+  &.is-correct {
+    border-color: var(--vp-c-green-text);
+    background-color: var(--vp-c-green-soft);
+
+    .mcq-key {
+      background-color: var(--vp-c-green-text);
+      color: #fff;
+    }
+  }
+
+  // 展开答案后：答错的所选标红（写在选中态之后，优先级更高）
+  &.is-wrong {
+    border-color: var(--vp-c-red-text);
+    background-color: var(--vp-c-red-soft);
+
+    .mcq-key {
+      background-color: var(--vp-c-red-text);
+      color: #fff;
+    }
+  }
+}
+
+// 作答结果提示条
+.mcq-result {
+  margin: -0.1rem 0 0.6rem;
+  padding: 0.35rem 0.75rem;
+  border-inline-start: 3px solid transparent;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.6;
+
+  &.is-correct {
+    border-inline-start-color: var(--vp-c-green-text);
+    background-color: var(--vp-c-green-soft);
+    color: var(--vp-c-green-text);
+  }
+
+  &.is-wrong {
+    border-inline-start-color: var(--vp-c-red-text);
+    background-color: var(--vp-c-red-soft);
+    color: var(--vp-c-red-text);
+  }
+
+  // 未作答时的提示：不显示正误，只提醒先选择选项
+  &.is-hint {
+    border-inline-start-color: var(--vp-c-warning-text, #ad9000);
+    background-color: var(--vp-c-warning-soft, rgba(231, 192, 0, 0.14));
+    color: var(--vp-c-warning-text, #8a6d00);
+  }
+}
+
+// Mermaid 流程图：居中、窄屏横向滚动
+.mermaid-wrapper,
+.mermaid-container {
+  overflow-x: auto;
+  text-align: center;
+}
+
+// 文档表格：圆角边框、主题色表头、斑马纹和悬停高亮，窄屏横向滚动
+.vp-doc table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 8px;
+  margin: 1rem 0;
+  font-size: 0.92rem;
+
+  th,
+  td {
+    border: none;
+    border-bottom: 1px solid var(--vp-c-border);
+    padding: 0.55rem 0.85rem;
+    line-height: 1.6;
+    vertical-align: top;
+  }
+
+  thead th {
+    background: var(--vp-c-brand-soft);
+    color: var(--vp-c-text-strong);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody tr:nth-child(2n) td {
+    background: var(--vp-c-bg-soft);
+  }
+
+  tbody tr:hover td {
+    background: var(--vp-c-brand-soft);
+    transition: background-color 0.2s ease;
+  }
 }

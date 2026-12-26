@@ -1,12 +1,19 @@
 // 参考：https://theme-hope.vuejs.press/zh/guide/interface/code-theme.html
 
 // 浅色主题
-$code-light-them: 'coldark-cold';
+//ateliersulphurpool-light
+//coldark-cold
+//coy
+//duotone-light
+//ghcolors
+//gruvbox-light
+//material-light
+//one-light
+//vs
+$code-light-theme: 'coldark-cold';
 
 // 深色主题
 $code-dark-theme: 'atom-dark';
 
-// 主题色
-// $theme-colors: #2196f3, #f26d6d, #3eaf7c, #fb9b5f;
-
-$theme-color: #2196f3;
+// 主题色：蓝紫，与站点 Logo 及 408 品牌视觉保持一致
+$theme-color: #6184e8;

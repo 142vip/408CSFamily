@@ -4,6 +4,77 @@ All notable changes to this project will be documented in this file. See [Conven
 
 <!-- #region recent-alpha -->
 
+## v0.0.1-alpha.22 (2026-12-27)
+
+### ✨ Features
+
+- **code**:
+  - 新增数据结构算法 C 实现 &nbsp;-&nbsp; by **chufan** [<samp>(8812c)</samp>](https://github.com/mmdapl/408CSFamily/commit/8812c99)
+  - 新增数据结构算法 C++ 实现 &nbsp;-&nbsp; by **chufan** [<samp>(71c5e)</samp>](https://github.com/mmdapl/408CSFamily/commit/71c5e3d)
+  - 新增数据结构算法 Java 实现 &nbsp;-&nbsp; by **chufan** [<samp>(d5835)</samp>](https://github.com/mmdapl/408CSFamily/commit/d5835c2)
+  - 新增数据结构算法 TypeScript 实现 &nbsp;-&nbsp; by **chufan** [<samp>(7e10f)</samp>](https://github.com/mmdapl/408CSFamily/commit/7e10f8c)
+- **docs**:
+  - 新增学习路线大纲、站点与公众号三版本 &nbsp;-&nbsp; by **chufan** [<samp>(56363)</samp>](https://github.com/mmdapl/408CSFamily/commit/56363fc)
+- **exams**:
+  - 真题页新增试题版与解析版打印工具栏 &nbsp;-&nbsp; by **chufan** [<samp>(764bb)</samp>](https://github.com/mmdapl/408CSFamily/commit/764bb0d)
+- **vuepress**:
+  - 支持选择题作答并更新站点视觉 &nbsp;-&nbsp; by **chufan** [<samp>(d6e01)</samp>](https://github.com/mmdapl/408CSFamily/commit/d6e01a1)
+
+### 🐛 Bug Fixes
+
+- **ci**:
+  - 锁定 Node 25.9.0 / pnpm 9.15.0 并升级流水线 &nbsp;-&nbsp; by **chufan** [<samp>(3bf10)</samp>](https://github.com/mmdapl/408CSFamily/commit/3bf1093)
+
+### 💅 Refactors
+
+- **chore**:
+  - 迁移至 fairy-cli 工程化并升级 @142vip 依赖 &nbsp;-&nbsp; by **chufan** [<samp>(7454b)</samp>](https://github.com/mmdapl/408CSFamily/commit/7454b03)
+- **code**:
+  - 移除旧版数据结构算法目录 &nbsp;-&nbsp; by **chufan** [<samp>(d0665)</samp>](https://github.com/mmdapl/408CSFamily/commit/d066578)
+- **lint**:
+  - 内联 markdown 代码块规则配置 &nbsp;-&nbsp; by **chufan** [<samp>(2bb9e)</samp>](https://github.com/mmdapl/408CSFamily/commit/2bb9e74)
+- **vuepress**:
+  - 整理导航、页脚与站点基础配置 &nbsp;-&nbsp; by **chufan** [<samp>(e271c)</samp>](https://github.com/mmdapl/408CSFamily/commit/e271ce3)
+
+### 📖 Documentation
+
+- 精简站点入口文档并补充 2027 考试大纲 &nbsp;-&nbsp; by **chufan** [<samp>(1697a)</samp>](https://github.com/mmdapl/408CSFamily/commit/1697a4a)
+- **ccp**:
+  - 校对计算机组成原理章节内容并补充选择题与图示 &nbsp;-&nbsp; by **chufan** [<samp>(e90ab)</samp>](https://github.com/mmdapl/408CSFamily/commit/e90ab1c)
+  - 修复章节公式并清理真题解析 OCR 残留 &nbsp;-&nbsp; by **chufan** [<samp>(bf95f)</samp>](https://github.com/mmdapl/408CSFamily/commit/bf95fe4)
+- **cn**:
+  - 校对计算机网络章节内容并补充选择题与图示 &nbsp;-&nbsp; by **chufan** [<samp>(a689c)</samp>](https://github.com/mmdapl/408CSFamily/commit/a689c45)
+  - 修复章节公式并清理真题解析 OCR 残留 &nbsp;-&nbsp; by **chufan** [<samp>(cc4a2)</samp>](https://github.com/mmdapl/408CSFamily/commit/cc4a296)
+- **ds**:
+  - 修正基础入门/栈队列/线性表 frontmatter 注释格式 &nbsp;-&nbsp; by **chufan** [<samp>(e070b)</samp>](https://github.com/mmdapl/408CSFamily/commit/e070b37)
+  - 校对数据结构章节内容并补充选择题与图示 &nbsp;-&nbsp; by **chufan** [<samp>(3d2bd)</samp>](https://github.com/mmdapl/408CSFamily/commit/3d2bdc8)
+  - 修复图论、排序与查找章节公式并清理 OCR 残留 &nbsp;-&nbsp; by **chufan** [<samp>(f2ef5)</samp>](https://github.com/mmdapl/408CSFamily/commit/f2ef517)
+  - 修复线性表与树章节公式并清理 OCR 残留 &nbsp;-&nbsp; by **chufan** [<samp>(65e54)</samp>](https://github.com/mmdapl/408CSFamily/commit/65e54ed)
+- **os**:
+  - 校对操作系统章节内容并补充选择题与图示 &nbsp;-&nbsp; by **chufan** [<samp>(6ea4a)</samp>](https://github.com/mmdapl/408CSFamily/commit/6ea4a5b)
+  - 修复章节公式并清理真题解析 OCR 残留 &nbsp;-&nbsp; by **chufan** [<samp>(3e8c7)</samp>](https://github.com/mmdapl/408CSFamily/commit/3e8c7d9)
+- **past-exams**:
+  - 新增历年真题总览与 2009-2015 年真题 &nbsp;-&nbsp; by **chufan** [<samp>(50dfc)</samp>](https://github.com/mmdapl/408CSFamily/commit/50dfc8f)
+  - 新增 2016-2020 年真题与配图 &nbsp;-&nbsp; by **chufan** [<samp>(913a8)</samp>](https://github.com/mmdapl/408CSFamily/commit/913a88f)
+  - 新增 2021-2026 年真题与配图 &nbsp;-&nbsp; by **chufan** [<samp>(45b49)</samp>](https://github.com/mmdapl/408CSFamily/commit/45b49fc)
+  - 总览页改为试卷结构与考点分布统计 &nbsp;-&nbsp; by **chufan** [<samp>(05f2a)</samp>](https://github.com/mmdapl/408CSFamily/commit/05f2a8b)
+  - 校对 2009-2017 年真题解析并清理 OCR 残留 &nbsp;-&nbsp; by **chufan** [<samp>(b0e04)</samp>](https://github.com/mmdapl/408CSFamily/commit/b0e0412)
+  - 校对 2018-2026 年真题解析并修复公式 &nbsp;-&nbsp; by **chufan** [<samp>(1b199)</samp>](https://github.com/mmdapl/408CSFamily/commit/1b19981)
+  - 重新生成 205 张真题图片并统一题号呈现 &nbsp;-&nbsp; by **chufan** [<samp>(b4331)</samp>](https://github.com/mmdapl/408CSFamily/commit/b43315f)
+
+### 📦 Build
+
+- **deps**:
+  - 升级 @142vip 依赖并调整许可与工程脚本 &nbsp;-&nbsp; by **chufan** [<samp>(af6a4)</samp>](https://github.com/mmdapl/408CSFamily/commit/af6a4a7)
+  - 升级 `@142vip/vuepress` 至 `0.0.1-alpha.32` &nbsp;-&nbsp; by **chufan** [<samp>(af4d9)</samp>](https://github.com/mmdapl/408CSFamily/commit/af4d93f)
+- **docker**:
+  - 容器内用 scripts/ci 安装依赖并跳过 lifecycle &nbsp;-&nbsp; by **chufan** [<samp>(d6c9c)</samp>](https://github.com/mmdapl/408CSFamily/commit/d6c9c79)
+  - 改用 Node 脚本构建镜像 &nbsp;-&nbsp; by **chufan** [<samp>(a21d5)</samp>](https://github.com/mmdapl/408CSFamily/commit/a21d58a)
+- **vuepress**:
+  - 接入统一侧边栏配置并开启主题 favicon 与打印 &nbsp;-&nbsp; by **chufan** [<samp>(12138)</samp>](https://github.com/mmdapl/408CSFamily/commit/1213873)
+
+**Release New Version v0.0.1-alpha.22 [👉 View Changes On GitHub](https://github.com/mmdapl/408CSFamily/compare/v0.0.1-alpha.21...v0.0.1-alpha.22)**
+
 ## v0.0.1-alpha.21 (2026-09-22)
 
 ### 💅 Refactors

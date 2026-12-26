@@ -1,6 +1,5 @@
 # # CD交付流水线
 # #    - 部署到Github Pages
-# #    - 部署到Vercel托管平台
 # #    - 发布新的Github Release
 # # 参考资料：https://v2.vuepress.vuejs.org/zh/guide/deployment.html#github-pages
 
@@ -12,8 +11,6 @@ on:
   workflow_dispatch:
 
 env:
-  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
   # Node / pnpm 版本与 package.json、.nvmrc 保持一致
   NODE_VERSION: 25.9.0
   PNPM_VERSION: 9.15.0

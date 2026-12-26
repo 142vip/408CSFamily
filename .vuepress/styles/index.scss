@@ -486,3 +486,197 @@
     transition: background-color 0.2s ease;
   }
 }
+
+// 历年真题打印工具栏（试题版 / 真题解析版）
+.exam-print-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin: 0 0 1.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+}
+
+.exam-print-toolbar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.exam-print-toolbar-title {
+  color: var(--vp-c-text-strong);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.exam-print-toolbar-desc {
+  color: var(--vp-c-text-mute);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.exam-print-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.exam-print-button {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--vp-c-accent);
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+
+  &:hover {
+    background: var(--vp-c-accent);
+    color: #0b1324;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--vp-c-accent);
+    outline-offset: 2px;
+  }
+}
+
+// 真题页隐藏主题自带打印按钮，由顶部打印工具栏统一提供双版本打印
+.theme-container.exam-paper .vp-toc-header .print-button {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .exam-print-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .exam-print-toolbar-actions {
+    justify-content: flex-start;
+  }
+}
+
+// 打印样式：隐藏非正文内容，真题页区分「试题版 / 真题解析版」
+@media print {
+  // 全局：页脚、版权、变更记录、打印工具栏不进打印稿
+  .vp-footer-wrapper,
+  .vp-copyright,
+  .vp-changelog-wrapper,
+  #doc-changelog,
+  .exam-print-toolbar {
+    display: none !important;
+  }
+
+  // 真题页
+  .theme-container.exam-paper {
+    // 页面附加信息不进入试卷打印稿
+    .page-info,
+    .vp-page-meta {
+      display: none !important;
+    }
+
+    // 默认按试题版打印：隐藏所有「查看答案」折叠块
+    .hint-container.details {
+      display: none !important;
+    }
+
+    // 选择题选项还原为简洁的「A. 选项」列表，忽略屏幕上的作答状态
+    .mcq-option {
+      display: block;
+      margin: 0.15rem 0;
+      padding: 0;
+      border: none;
+      background: none !important;
+      color: #000;
+      break-inside: avoid;
+
+      &:hover {
+        border: none;
+      }
+
+      .mcq-key {
+        position: static;
+        display: inline;
+        width: auto;
+        height: auto;
+        background: none !important;
+        color: #000 !important;
+        font-weight: 600;
+
+        &::after {
+          content: '.';
+        }
+      }
+
+      &.is-selected,
+      &.is-correct,
+      &.is-wrong {
+        border: none;
+        background: none !important;
+
+        .mcq-key {
+          background: none !important;
+          color: #000 !important;
+        }
+      }
+    }
+
+    // 作答结果提示不进入打印稿
+    .mcq-result {
+      display: none !important;
+    }
+
+    // 表格按普通表格分页打印
+    table {
+      display: table;
+      width: 100%;
+      overflow: visible;
+
+      tr {
+        break-inside: avoid;
+      }
+    }
+  }
+
+  // 试题版：确保不露出解析
+  html.exam-print-mode-questions .theme-container.exam-paper {
+    .hint-container.details {
+      display: none !important;
+    }
+  }
+
+  // 真题解析版：通过 CSS 展示折叠块内的答案与解析，不依赖脚本展开 details
+  html.exam-print-mode-analysis .theme-container.exam-paper {
+    .hint-container.details {
+      display: block !important;
+      border: 1px solid #d0d7de;
+      background: none !important;
+      break-inside: auto;
+
+      > summary {
+        display: none !important;
+      }
+
+      > :not(summary) {
+        display: block !important;
+      }
+
+      &::details-content {
+        display: block !important;
+        content-visibility: visible !important;
+      }
+    }
+  }
+}

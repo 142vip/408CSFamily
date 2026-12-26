@@ -9,7 +9,8 @@ services:
     restart: on-failure
     hostname: 408CSFamily
     ports:
-      - '7000:80'
+      # 宿主机 7200 端口映射到容器内 nginx 的 80 端口
+      - '7200:80'
     networks:
       net:
         ipv4_address: 172.30.0.100

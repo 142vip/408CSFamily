@@ -2,5 +2,4 @@
 export * from './footer'
 export * from './seo'
 export * from './sidebar'
-export * from './sidebar.resolve'
 export * from './site'

@@ -1,6 +1,5 @@
 import type { UserConfig } from '@vuepress/cli'
 import { OPEN_SOURCE_AUTHOR } from '@142vip/open-source'
-import { VipNodeJS } from '@142vip/utils'
 import {
   homeUrl,
   siteDescription,
@@ -50,7 +49,6 @@ export const seoHead: NonNullable<UserConfig['head']> = [
  * 站点 head 配置
  * - `seoHead`：搜索引擎与社交平台元信息
  * - `favicon` / `apple-touch-icon`：见 `.vuepress/public/`
- * - Vercel 统计：仅 Vercel 构建注入
  * - 百度统计
  */
 export const siteHead: NonNullable<UserConfig['head']> = [
@@ -69,7 +67,3 @@ export const siteHead: NonNullable<UserConfig['head']> = [
     })();`,
   ],
 ]
-
-if (VipNodeJS.getProcessEnv('VERCEL') === '1') {
-  siteHead.push(['script', { type: 'text/javascript', src: '/_vercel/insights/script.js' }])
-}

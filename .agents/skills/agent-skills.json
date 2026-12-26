@@ -1,0 +1,12 @@
+{
+  "package": "@142vip/agent-skills",
+  "version": "0.0.1-alpha.14",
+  "skills": [
+    "workflow",
+    "code-dev",
+    "self-check",
+    "commit",
+    "taste",
+    "impeccable"
+  ]
+}

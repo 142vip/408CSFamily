@@ -1,6 +1,6 @@
 <div align="center">
     <p>
-        <img alt="408Logo图片" width="240" src="https://cdn.statically.io/gh/142vip/cdn_service@main/apps/408/logo-408.png" style="text-align: center;">
+        <img alt="408CSFamily Logo" width="240" src="https://cdn.statically.io/gh/142vip/cdn_service@main/apps/408/logo-408.png" style="text-align: center;">
     </p>
     <p style="font-size: 30px">
         <strong>✨计算机408全家桶✨</strong>
@@ -25,11 +25,14 @@
             >
         </a>
         <a
-          href="https://408-family.vercel.app"
+          href="https://408.142vip.cn"
           target="_blank"
           style="padding: 5px"
         >
-        <img src="https://deploy-badge.vercel.app/vercel/408-family" alt="408CSFamily Deploy"></img>
+            <img
+            alt="408CS 官网"
+            src="https://img.shields.io/badge/408CS-官网-0288D1.svg"
+            >
         </a>
     </div>
     <div id="repo-info">
@@ -46,66 +49,27 @@
 
 <!-- #region quick-start -->
 
-## 写最前面
-
-`408CSFamily` 我的理解是：408计算机专业课”全家桶“，而408相信考研er都知道计算机考研专业课代码；在最新的高校计算机研究生招考中，已经越来越多的学校改考408。可见408所涉及到的专业课举足轻重的地位；不论是在考研或者找工作，我相信408的专业基础必定是难以避免的，所以话不多说、形势复杂，唯一能做的就是不停的学习、巩固基础知识，加油！
-
-本仓库收录的大部分内容源于我自己的学习输出和相关资料的整理，
-将会站在上班族的角度进行整理。若有任何疑惑和问题，
-欢迎在仓库集中`PR`或`ISSUES`提出。
-
-**阅读之前必看：**
-
-- **大家善用快捷键Ctrl+F，没有效访问链接的代表尚未完成**
-- 注意学科学习顺序，建议：`数据结构` --> `操作系统`、`计算机组成原理` --> `计算机网络`
-- **学习切忌浮于表面，需戒骄戒躁**。408考试知识点多、杂，非常容易忘，**抓大放小、先易后难、反复多次**
-
-## 本地浏览【推荐】
-
-由于平台、网络等原因，在线浏览容易出现加载面、加载不出来等常见问题，因此非常建议在本地进行浏览、学习；**下面指令默认你已经安装[Git](https://git-scm.com/download)、[NPM](https://www.npmjs.com/)、[PNPM](https://www.pnpm.cn/)、[Node](http://nodejs.cn)等环境，并对此有一定了解!**
-
-```bash:no-line-numbers
-## 进入cmd命令行，直接克隆仓库
-git clone https://github.com/mmdapl/408CSFamily.git
-
-## 进入408CSFamily文件夹中
-cd 408CSFamily
-
-## tips: 如果本地已经clone过仓库，建议执行pull指令，获取最新
-git pull
-
-## 下载依赖包
-pnpm install
-
-## 执行dev指令，本地启动项目，打开http://localhost:4200即可访问文档
-pnpm dev
-```
-
-查看项目启动日志并访问：[http://127.0.0.1:4200](http://localhost:4200)，开启学习之旅吧~
-
 ## 在线浏览
 
-- 稳定版： <https://408.142vip.cn>
+- 408CS 官网：<https://408.142vip.cn>
 
-> 网站无法访问时，合理使用魔法、通过科学上网访问第三方托管平台
+> 主站访问较慢或打不开时，可以使用以下托管地址
 
-- Github： <https://142vip.github.io/408CSFamily>
-- Netlify： <https://408-family.netlify.app>
-- Vercel： <https://408-family.vercel.app>
+- GitHub：<https://142vip.github.io/408CSFamily>
+- Netlify：<https://408-family.netlify.app>
 
 ## 学习资料
 
-### 电子书PDF
+### 电子书 PDF
 
-- 数据结构2019: <https://pan.baidu.com/s/18x8AIfOkZxz197eY7HLRMg> 密码: euja
-- 计算机组成原理2019: <https://pan.baidu.com/s/1DiOBJMt9ZnZ6GK4CRCETJg> 密码: wic5
-- 计算机网络2019: <https://pan.baidu.com/s/1mmIZDugwY5YyytzIJoGQFw> 密码: dpkb
-- 操作系统2019: <https://pan.baidu.com/s/1gzuUqq09xqi8wQ8JJRF69g> 密码: o9b3
+- 数据结构 2019：<https://pan.baidu.com/s/18x8AIfOkZxz197eY7HLRMg> 密码：euja
+- 计算机组成原理 2019：<https://pan.baidu.com/s/1DiOBJMt9ZnZ6GK4CRCETJg> 密码：wic5
+- 计算机网络 2019：<https://pan.baidu.com/s/1mmIZDugwY5YyytzIJoGQFw> 密码：dpkb
+- 操作系统 2019：<https://pan.baidu.com/s/1gzuUqq09xqi8wQ8JJRF69g> 密码：o9b3
 
 ### 学习视频
 
-> **不是王道工作人员，不做任何推销**，只是感觉看书不太行的话还是得找找视频辅助下，就发现了王道官方视频。
-> **如果链接失效可以去B站搜！**
+> 不是王道工作人员，也不做任何推销。看书不太直观时，可以配合王道官方视频学习；如果链接失效，可以直接去 B 站搜索。
 
 - [数据结构](https://www.bilibili.com/video/BV1b7411N798)
 - [计算机组成原理](https://www.bilibili.com/video/BV1BE411D7ii)
@@ -116,231 +80,246 @@ pnpm dev
 
 > 参考资料：
 >
-> - 《数据结构》 .
-> - 《大话数据结构》.
-> - 《计算机网络-王道考研》 2019 王道论坛著.
+> - 《数据结构》严蔚敏著
+> - 《大话数据结构》程杰著
+> - 《数据结构考研复习指导》王道论坛
 
 ### 基础入门
 
-- [基础概念](https://mp.weixin.qq.com/s/M8MOCVnbVxQ3GRuxRaEKIg)
-- [数据结构三要素](https://mp.weixin.qq.com/s/7sCoHDFtI-Qp0wBcvMH6kQ)
-- [算法与算法评价](https://mp.weixin.qq.com/s/58fBAwoyg2Ali-HqOJ6t9g)
+- [基础概念](docs/ds/基础入门/1.基本概念.md)
+- [数据结构三要素](docs/ds/基础入门/2.三要素.md)
+- [算法与算法评价](docs/ds/基础入门/3.算法和算法评价.md)
 
 ### 线性表
 
-- [基础概念和基本操作](https://mp.weixin.qq.com/s/3e5LX9HbnjfT980zV3veXA)
-- [线性表的顺序表示](https://mp.weixin.qq.com/s/gaXmF3tqZxxFXhhDyPZv-A)
-- [线性表的链式表示之单链表](https://mp.weixin.qq.com/s/KQDEexdiHHdsFfLmRgNCug)
-- [线性表的链式表示之双链表](https://mp.weixin.qq.com/s/2R4ZKTSALaR5kVe04UY_Xg)
-- [线性表的链式表示之循环链表](https://mp.weixin.qq.com/s/BbDFhNl018UQAAc7g2PIMg)
-- [线性表的链式表示之静态链表](https://mp.weixin.qq.com/s/JYabNgsHQnEcuJmwOwEB6g)
-- [顺序表和链表的比较](https://mp.weixin.qq.com/s?__biz=MzU3MTUxOTIwMw==&mid=2247485537&idx=1&sn=7e40e933d96b3b68187ecdd9b022e165&chksm=fcdfb1edcba838fbe23eb3b463a55b1ee160cd7dea53c54200838ba85f3230c2b9accdf5a05b&=1697862929&=zh_CN#wechat_redirect)
-- [存储结构的选取](https://mp.weixin.qq.com/s?__biz=MzU3MTUxOTIwMw==&mid=2247485549&idx=1&sn=4b7091696c40874a7dcfc682ca18db61&chksm=fcdfb1e1cba838f7e611341fe3b6f3c45fc6efcdce18e79be244a349c87a8e6abcbbd33c250c&=1697862929&=zh_CN#rd)
-- [零碎知识补充](https://mp.weixin.qq.com/s?__biz=MzU3MTUxOTIwMw==&mid=2247485549&idx=2&sn=5282cd006b6c33e4bfe992298602e053&chksm=fcdfb1e1cba838f743a335bad530cf415eef57a417b807257d8ed6983047c2d57d5552b34cb0&=1697862929&=zh_CN#rd)
+- [基础概念和基本操作](docs/ds/线性表/1.基础概念和操作.md)
+- [线性表的顺序表示](docs/ds/线性表/2.顺序表示.md)
+- [线性表的链式表示](docs/ds/线性表/3.链式表示.md)
+- [顺序表和链表的比较](docs/ds/线性表/4.总结.md)
+- [存储结构的选取](docs/ds/线性表/4.总结.md)
+- [知识补充](docs/ds/线性表/4.总结.md)
 
 ### 栈
 
-- 基本概念和操作
-- 顺序存储结构
-- 链式存储结构
+- [基本概念和操作](docs/ds/栈和队列/1.栈的基本概念和基本操作.md)
+- [顺序存储结构](docs/ds/栈和队列/2.栈的顺序存储结构.md)
+- [链式存储结构](docs/ds/栈和队列/3.栈的链式存储结构.md)
 
 ### 队列
 
-- 基本概念和操作
-- 顺序存储结构
-- 链式存储结构
+- [基本概念和操作](docs/ds/栈和队列/4.队列的基本概念和操作.md)
+- [顺序存储结构](docs/ds/栈和队列/5.队列的顺序存储结构.md)
+- [链式存储结构](docs/ds/栈和队列/6.队列的链式存储结构.md)
+- [栈VS队列补充](docs/ds/栈和队列/7.栈VS队列补充.md)
 
 ### 串
 
-- 基本概念
-- 简单的模式匹配
-- KMP算法
+- [基本概念](docs/ds/串/1.基本概念.md)
+- [简单的模式匹配](docs/ds/串/2.简单的模式匹配.md)
+- [KMP算法](docs/ds/串/3.KMP算法.md)
+- [一些总结](docs/ds/串/4.总结.md)
 
-### 树与二叉树
+### 树和二叉树
 
-- 基本概念
-- 二叉树
-- 二叉树遍历
-- 线索二叉树
-- 树和森林
-- 树的应用
+- [基本概念](docs/ds/树和二叉树/1.基本概念.md)
+- [二叉树](docs/ds/树和二叉树/2.二叉树.md)
+- [二叉树的遍历](docs/ds/树和二叉树/3.二叉树的遍历.md)
+- [线索二叉树](docs/ds/树和二叉树/4.线索二叉树.md)
+- [树和森林](docs/ds/树和二叉树/5.树和森林.md)
+- [树的应用](docs/ds/树和二叉树/6.树的应用.md)
+- [一些总结](docs/ds/树和二叉树/7.总结.md)
 
 ### 图论
 
-- 基本概念
-- 图的存储
-- 图的遍历
-- 图的应用
+- [基本概念](docs/ds/图论/1.基本概念.md)
+- [图的存储](docs/ds/图论/2.图的存储.md)
+- [图的遍历](docs/ds/图论/3.图的遍历.md)
+- [图的应用](docs/ds/图论/4.图的应用.md)
+- [一些总结](docs/ds/图论/5.总结.md)
 
 ### 查找
 
-- 基本概念
-- 顺序查找
-- 折半查找
-- B树和B+树
-- 散列表
+- [基本概念](docs/ds/查找/1.基本概念.md)
+- [顺序查找](docs/ds/查找/2.顺序查找.md)
+- [折半查找](docs/ds/查找/3.折半查找.md)
+- [B树和B+树](docs/ds/查找/4.B树和B+树.md)
+- [散列表](docs/ds/查找/5.散列表.md)
+- [一些总结](docs/ds/查找/6.总结.md)
 
 ### 排序
 
-- 基本概念
-- 插入排序
-- 交换排序
-- 选择排序
-- 归并排序
-- 基数排序
-- 外部排序
+- [基本概念](docs/ds/排序/1.基本概念.md)
+- [插入排序](docs/ds/排序/2.插入排序.md)
+- [交换排序](docs/ds/排序/3.交换排序.md)
+- [选择排序](docs/ds/排序/4.选择排序.md)
+- [归并排序](docs/ds/排序/5.归并排序.md)
+- [基数排序](docs/ds/排序/6.基数排序.md)
+- [外部排序](docs/ds/排序/7.外部排序.md)
+- [一些总结](docs/ds/排序/8.总结.md)
 
 ## 计算机操作系统
 
 > 参考资料：
 >
-> - 《计算机操作系统》 第四版 汤小丹、梁红兵、汤子瀛著
-> - 《操作系统-王道考研》 2019 王道论坛
+> - 《计算机操作系统》第四版 汤小丹、梁红兵、汤子瀛著
+> - 《操作系统考研复习指导》王道论坛
 
 ### 系统概述
 
-- 引论
-- 发展和分类
-- 运行环境
-- 体系结构
+- [引论](docs/os/系统概述/1.操作系统引论.md)
+- [发展和分类](docs/os/系统概述/2.发展和分类.md)
+- [运行环境](docs/os/系统概述/3.运行环境.md)
+- [体系结构](docs/os/系统概述/4.体系结构.md)
 
 ### 进程管理
 
-- 进程和线程
-- 处理机调度
-- 进程同步
-- 死锁
+- [进程和线程](docs/os/进程管理/1.进程和线程.md)
+- [处理机调度](docs/os/进程管理/2.处理机调度.md)
+- [进程同步](docs/os/进程管理/3.进程同步.md)
+- [死锁](docs/os/进程管理/4.死锁.md)
+- [一些总结](docs/os/进程管理/5.一些总结.md)
 
 ### 内存管理
 
-- 引论
-- 虚拟内存
-- 一些总结
+- [引论](docs/os/内存管理/1.引论.md)
+- [虚拟内存](docs/os/内存管理/2.虚拟内存.md)
+- [一些总结](docs/os/内存管理/3.一些总结.md)
 
 ### 文件管理
 
-- 基本概念
-- 文件系统
-- 磁盘管理
-- 一些总结
+- [基本概念](docs/os/文件管理/1.基本概念.md)
+- [文件系统](docs/os/文件管理/2.文件系统.md)
+- [磁盘管理](docs/os/文件管理/3.磁盘管理.md)
+- [一些总结](docs/os/文件管理/4.一些总结.md)
 
 ### 输入、输出管理
 
-- 基本概述
-- 核心子系统
-- 高速缓存和缓冲区
-- 一些总结
+- [基本概述](docs/os/输入、输出管理/1.基本概述.md)
+- [核心子系统](docs/os/输入、输出管理/2.核心子系统.md)
+- [高速缓存和缓冲区](docs/os/输入、输出管理/3.高速缓存和缓冲区.md)
+- [一些总结](docs/os/输入、输出管理/4.一些总结.md)
 
 ## 计算机组成原理
 
 > 参考资料：
 >
-> - 《计算机组成原理》 第二版 唐朔飞
-> - 《计算机组成原理-王道考研》 2019 王道论坛
+> - 《计算机组成原理》第二版 唐朔飞
+> - 《计算机组成原理考研复习指导》王道论坛
 
 ### 计算机引论
 
-- 发展历程
-- 系统层次结构
-- 性能指标
+- [发展历程](docs/ccp/计算机引论/发展历程.md)
+- [系统层次结构](docs/ccp/计算机引论/系统层次结构.md)
+- [性能指标](docs/ccp/计算机引论/性能指标.md)
 
 ### 数据的表示和运算
 
-- 数制和编码
-- 定点数
-- 浮点数
-- 算数逻辑单元
+- [数制和编码](docs/ccp/数据的表示和运算/数制和编码.md)
+- [定点数](docs/ccp/数据的表示和运算/定点数.md)
+- [浮点数](docs/ccp/数据的表示和运算/浮点数.md)
+- [算术逻辑单元](docs/ccp/数据的表示和运算/算术逻辑单元.md)
+- [一些总结](docs/ccp/数据的表示和运算/一些总结.md)
 
 ### 存储系统
 
-- 存储器介绍
-- 存储器的层次化结构
-- 随机存储器
-- 主存和CPU
-- 双端口RAM和多模块存储器
-- 高速缓冲存储器
-- 虚拟存储器
+- [存储器介绍](docs/ccp/存储系统/存储器介绍.md)
+- [存储器的层次化结构](docs/ccp/存储系统/存储器的层次化结构.md)
+- [随机存储器](docs/ccp/存储系统/随机存储器.md)
+- [主存和CPU](docs/ccp/存储系统/主存和CPU.md)
+- [双端口RAM和多模块存储器](docs/ccp/存储系统/双端口RAM和多模块存储器.md)
+- [高速缓冲存储器](docs/ccp/存储系统/高速缓冲存储器.md)
+- [虚拟存储器](docs/ccp/存储系统/虚拟存储器.md)
+- [一些总结](docs/ccp/存储系统/一些总结.md)
 
 ### 指令系统
 
-- 指令格式
-- 寻址方式
-- 指令集
+- [指令格式](docs/ccp/指令系统/指令格式.md)
+- [寻址方式](docs/ccp/指令系统/寻址方式.md)
+- [指令集](docs/ccp/指令系统/指令集.md)
+- [一些总结](docs/ccp/指令系统/一些总结.md)
 
 ### 中央处理器
 
-- CPU的基本介绍
-- 指令执行过程
-- 数据通路
-- 控制器
-- 指令流水线
+- [CPU的基本介绍](docs/ccp/中央处理器/CPU的基本介绍.md)
+- [指令执行过程](docs/ccp/中央处理器/指令执行过程.md)
+- [数据通路](docs/ccp/中央处理器/数据通路.md)
+- [控制器](docs/ccp/中央处理器/控制器.md)
+- [指令流水线](docs/ccp/中央处理器/指令流水线.md)
+- [一些总结](docs/ccp/中央处理器/一些总结.md)
 
 ### 总线
 
-- 总线介绍
-- 总线仲裁
-- 总线的操作和定时
-- 总线标准
+- [总线介绍](docs/ccp/总线/总线介绍.md)
+- [总线仲裁](docs/ccp/总线/总线仲裁.md)
+- [总线的操作和定时](docs/ccp/总线/总线的操作和定时.md)
+- [总线标准](docs/ccp/总线/总线标准.md)
+- [一些总结](docs/ccp/总线/一些总结.md)
 
 ### 输入输出系统
 
-- 基本概念
-- 外部设备
-- 输入输出接口
-- 输入输出方式
+- [基本概念](docs/ccp/输入输出系统/基本概念.md)
+- [外部设备](docs/ccp/输入输出系统/外部设备.md)
+- [输入输出接口](docs/ccp/输入输出系统/输入输出接口.md)
+- [输入输出方式](docs/ccp/输入输出系统/输入输出方式.md)
+- [一些总结](docs/ccp/输入输出系统/一些总结.md)
 
 ## 计算机网络
 
 > 参考资料：
 >
-> - 《计算机网络-第七版》 谢希仁著.
-> - 《计算机网络-王道考研》 2019 王道论坛.
+> - 《计算机网络》第七版 谢希仁著
+> - 《计算机网络考研复习指导》王道论坛
 
-### 体系机构
+### 体系结构
 
-- 基本介绍
-- 体系结构与参考模型
+- [基本介绍](docs/cn/体系结构/1.引论.md)
+- [体系结构与参考模型](docs/cn/体系结构/2.体系结构与参考模型.md)
 
 ### 物理层
 
-- 通信基础
-- 传输介质
-- 物理层设备
+- [通信基础](docs/cn/物理层/1.通信基础.md)
+- [传输介质](docs/cn/物理层/2.传输介质.md)
+- [物理层设备](docs/cn/物理层/3.物理层设备.md)
+- [一些总结](docs/cn/物理层/4.总结.md)
 
 ### 数据链路层
 
-- 基本功能
-- 组帧
-- 差错控制
-- 流量控制&可靠传输
-- 介质访问控制
-- 局域网
-- 广域网
-- 通信设备
+- [基本功能](docs/cn/数据链路层/1.通信基础.md)
+- [组帧](docs/cn/数据链路层/2.组帧.md)
+- [差错控制](docs/cn/数据链路层/3.差错控制.md)
+- [流量控制&可靠传输](docs/cn/数据链路层/4.流量控制&可靠传输.md)
+- [介质访问控制](docs/cn/数据链路层/5.介质访问控制.md)
+- [局域网](docs/cn/数据链路层/6.局域网.md)
+- [广域网](docs/cn/数据链路层/7.广域网.md)
+- [通信设备](docs/cn/数据链路层/7.通信设备.md)
+- [一些总结](docs/cn/数据链路层/8.总结.md)
 
 ### 网络层
 
-- 基本功能
-- 路由算法
-- 路由协议
-- IPV4
-- IPV6
-- IP组播&移动IP
-- 网络层设备
+- [基本功能](docs/cn/网络层/1.基本功能.md)
+- [路由算法](docs/cn/网络层/2.路由算法.md)
+- [路由协议](docs/cn/网络层/3.路由协议.md)
+- [IPv4](docs/cn/网络层/4.IPV4.md)
+- [IPv6](docs/cn/网络层/5.IPV6.md)
+- [IP组播&移动IP](docs/cn/网络层/6.IP组播&移动IP.md)
+- [网络层设备](docs/cn/网络层/7.网络层设备.md)
+- [一些总结](docs/cn/网络层/8.总结.md)
 
 ### 传输层
 
-- 提供的服务
-- UDP协议
-- TCP协议
+- [提供的服务](docs/cn/传输层/1.提供的服务.md)
+- [UDP协议](docs/cn/传输层/2.UDP协议.md)
+- [TCP协议](docs/cn/传输层/3.TCP协议.md)
+- [一些总结](docs/cn/传输层/4.总结.md)
 
 ### 应用层
 
-- 应用模型
-- DNS
-- FTP协议
-- 电子邮件
-- HTTP协议
+- [应用模型](docs/cn/应用层/1.应用模型.md)
+- [DNS](docs/cn/应用层/2.DNS.md)
+- [FTP](docs/cn/应用层/3.FTP.md)
+- [电子邮件](docs/cn/应用层/4.电子邮件.md)
+- [HTTP](docs/cn/应用层/4.HTTP.md)
+- [一些总结](docs/cn/应用层/5.总结.md)
 
 <!-- #endregion quick-start -->
 

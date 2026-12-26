@@ -1,9 +1,9 @@
-import type { DocsSidebarConfig } from '@142vip/vuepress'
+import { defineVipSidebarConfig } from '@142vip/vuepress'
 
 /**
  * 计算机组成原理
  */
-export const CppSidebar: DocsSidebarConfig = [
+export const CppSidebar = defineVipSidebarConfig([
   {
     text: '计算机引论',
     children: [
@@ -75,4 +75,4 @@ export const CppSidebar: DocsSidebarConfig = [
       { text: '一些总结', link: '/ccp/in-out/summary.html' },
     ],
   },
-]
+])

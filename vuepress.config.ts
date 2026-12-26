@@ -32,6 +32,9 @@ import { transformMcqOptions } from './.vuepress/config/mcq'
  * 对齐 `@142vip/vuepress`（见 core-x `packages/vuepress`）：
  * - `locales` / `lang` / `bundler` 由 `defineVipVuepressConfig` 默认注入
  * - `author` / `docsDir` / `docsBranch` / `contributors` 由 `getVipHopeTheme` 默认注入
+ * - 导航栏 / 侧边栏使用包内统一入口 `defineVipNavbarConfig` / `defineVipSidebarConfig`
+ * - 站点 favicon 由主题 `favicon` 注入页头，不在 `head` 中重复写 link
+ * - 开启主题 `print` 选项，桌面端 TOC 显示打印按钮（历年真题页另提供试题版 / 解析版打印）
  * - 大文档站 chunk 告警用包内 `createVipViteBuildPlugin`
  * - 文档路由依赖各 md 的 frontmatter `permalink`
  * - 侧边栏链接直接使用页面 permalink
@@ -85,7 +88,11 @@ export default defineVipVuepressConfig({
     },
     logo: siteLogo,
     logoDark: siteLogoDark,
+    // 站点图标（.vuepress/public/favicon.ico），由主题注入页头
+    favicon: '/favicon.ico',
     hostname: siteOrigin,
+    // 主题打印按钮（TOC 顶部），历年真题页由自定义工具栏提供双版本打印
+    print: true,
     // 页脚
     footer: footerHtmlStr,
     // 版权

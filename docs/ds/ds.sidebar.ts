@@ -1,9 +1,9 @@
-import type { DocsSidebarConfig } from '@142vip/vuepress'
+import { defineVipSidebarConfig } from '@142vip/vuepress'
 
 /**
  * 数据结构
  */
-export const DsSidebar: DocsSidebarConfig = [
+export const DsSidebar = defineVipSidebarConfig([
   {
     text: '基础入门',
     collapsible: false,
@@ -102,4 +102,4 @@ export const DsSidebar: DocsSidebarConfig = [
       { text: '一些总结', link: '/ds/sort-algorithm/summary.html' },
     ],
   },
-]
+])

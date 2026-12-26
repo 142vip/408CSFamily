@@ -1,9 +1,9 @@
-import type { DocsSidebarConfig } from '@142vip/vuepress'
+import { defineVipSidebarConfig } from '@142vip/vuepress'
 
 /**
  * 计算机网络
  */
-export const CnSidebar: DocsSidebarConfig = [
+export const CnSidebar = defineVipSidebarConfig([
   {
     text: '体系结构',
     children: [
@@ -67,4 +67,4 @@ export const CnSidebar: DocsSidebarConfig = [
       { text: '一些总结', link: '/cn/application-layer/summary.html' },
     ],
   },
-]
+])

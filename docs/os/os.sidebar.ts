@@ -1,9 +1,9 @@
-import type { DocsSidebarConfig } from '@142vip/vuepress'
+import { defineVipSidebarConfig } from '@142vip/vuepress'
 
 /**
  * 操作系统
  */
-export const OsSidebar: DocsSidebarConfig = [
+export const OsSidebar = defineVipSidebarConfig([
   {
     text: '系统概述',
     collapsible: false,
@@ -50,4 +50,4 @@ export const OsSidebar: DocsSidebarConfig = [
       { text: '一些总结', link: '/os/in-out/summary.html' },
     ],
   },
-]
+])

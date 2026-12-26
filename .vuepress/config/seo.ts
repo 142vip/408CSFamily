@@ -48,12 +48,11 @@ export const seoHead: NonNullable<UserConfig['head']> = [
 /**
  * 站点 head 配置
  * - `seoHead`：搜索引擎与社交平台元信息
- * - `favicon` / `apple-touch-icon`：见 `.vuepress/public/`
+ * - `apple-touch-icon`：见 `.vuepress/public/`（favicon 由主题 `favicon` 统一注入，不在此重复写 link）
  * - 百度统计
  */
 export const siteHead: NonNullable<UserConfig['head']> = [
   ...seoHead,
-  ['link', { rel: 'icon', href: '/favicon.ico', type: 'image/x-icon' }],
   ['link', { rel: 'apple-touch-icon', href: siteLogo }],
   [
     'script',

@@ -1,11 +1,12 @@
-import { defineVipSidebarConfig } from '@142vip/vuepress'
+import type { SidebarArrayOptions } from '@142vip/vuepress'
 
 /**
  * 计算机网络
  */
-export const CnSidebar = defineVipSidebarConfig([
+export const CnSidebar = [
   {
     text: '体系结构',
+    icon: 'lucide:layers',
     children: [
       { text: '基本介绍', link: '/cn/architecture/introduce.html' },
       { text: '体系结构与参考模型', link: '/cn/architecture/reference-model.html' },
@@ -13,6 +14,7 @@ export const CnSidebar = defineVipSidebarConfig([
   },
   {
     text: '物理层',
+    icon: 'lucide:cable',
     children: [
       { text: '通信基础', link: '/cn/physical-layer/correspondence-base.html' },
       { text: '传输介质', link: '/cn/physical-layer/transmission-medium.html' },
@@ -22,6 +24,7 @@ export const CnSidebar = defineVipSidebarConfig([
   },
   {
     text: '数据链路层',
+    icon: 'lucide:link',
     children: [
       { text: '基本功能', link: '/cn/data-link-layer/connect-base.html' },
       { text: '组帧', link: '/cn/data-link-layer/framing.html' },
@@ -36,6 +39,7 @@ export const CnSidebar = defineVipSidebarConfig([
   },
   {
     text: '网络层',
+    icon: 'lucide:route',
     children: [
       { text: '基本功能', link: '/cn/network-layer/base.html' },
       { text: '路由算法', link: '/cn/network-layer/route-algorithm.html' },
@@ -49,6 +53,7 @@ export const CnSidebar = defineVipSidebarConfig([
   },
   {
     text: '传输层',
+    icon: 'lucide:arrow-left-right',
     children: [
       { text: '提供的服务', link: '/cn/trans-port-layer/provider-service.html' },
       { text: 'UDP协议', link: '/cn/trans-port-layer/udp.html' },
@@ -58,6 +63,7 @@ export const CnSidebar = defineVipSidebarConfig([
   },
   {
     text: '应用层',
+    icon: 'lucide:app-window',
     children: [
       { text: '应用模型', link: '/cn/application-layer/application-model.html' },
       { text: 'DNS', link: '/cn/application-layer/dns.html' },
@@ -67,4 +73,4 @@ export const CnSidebar = defineVipSidebarConfig([
       { text: '一些总结', link: '/cn/application-layer/summary.html' },
     ],
   },
-])
+] satisfies SidebarArrayOptions

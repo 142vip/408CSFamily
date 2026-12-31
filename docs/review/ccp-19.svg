@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="193" viewBox="0 0 480 193" role="img" aria-labelledby="title">
+  <title id="title">全互锁异步通信时序</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="193" style="fill:var(--paper);stroke:none"/>
+  <text x="51" y="59" font-size="18" class="">请求</text>
+  <text x="51" y="134" font-size="18" class="">应答</text>
+  <path d="M94 73H135V33H297V73H458M94 148H217V108H378V148H458" class="" />
+  <path d="M137 35L215 105" class="hi" marker-end="url(#a)"/>
+  <path d="M220 106L295 75" class="hi" marker-end="url(#a)"/>
+  <path d="M300 75L376 145" class="hi" marker-end="url(#a)"/>
+  <path d="M94 176H451" class="hi" marker-end="url(#a)"/>
+  <text x="56" y="181" font-size="18" class="">时间</text>
+</svg>

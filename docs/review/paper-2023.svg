@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="174" viewBox="0 0 480 174" role="img" aria-labelledby="title">
+  <title id="title">置换选择的前两次输出</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="174" style="fill:var(--paper);stroke:none"/>
+  <text x="88" y="47" font-size="18" class="">工作区初态</text>
+  <rect x="178" y="22" width="66" height="36" class="plain"/>
+  <text x="211" y="46" font-size="18" class="">51</text>
+  <rect x="244" y="22" width="66" height="36" class="plain"/>
+  <text x="277" y="46" font-size="18" class="">94</text>
+  <rect x="310" y="22" width="66" height="36" class="plain"/>
+  <text x="343" y="46" font-size="18" class="">37</text>
+  <rect x="376" y="22" width="66" height="36" class="plain"/>
+  <text x="409" y="46" font-size="18" class="">92</text>
+  <text x="88" y="97" font-size="18" class="">输出 37 后</text>
+  <rect x="178" y="72" width="66" height="36" class="plain"/>
+  <text x="211" y="96" font-size="18" class="">51</text>
+  <rect x="244" y="72" width="66" height="36" class="plain"/>
+  <text x="277" y="96" font-size="18" class="">94</text>
+  <rect x="310" y="72" width="66" height="36" class="selected"/>
+  <text x="343" y="96" font-size="18" class="ink">14</text>
+  <rect x="376" y="72" width="66" height="36" class="plain"/>
+  <text x="409" y="96" font-size="18" class="">92</text>
+  <text x="88" y="147" font-size="18" class="">输出 51 后</text>
+  <rect x="178" y="122" width="66" height="36" class="plain"/>
+  <text x="211" y="146" font-size="18" class="">63</text>
+  <rect x="244" y="122" width="66" height="36" class="plain"/>
+  <text x="277" y="146" font-size="18" class="">94</text>
+  <rect x="310" y="122" width="66" height="36" class="selected"/>
+  <text x="343" y="146" font-size="18" class="ink">14</text>
+  <rect x="376" y="122" width="66" height="36" class="plain"/>
+  <text x="409" y="146" font-size="18" class="">92</text>
+</svg>

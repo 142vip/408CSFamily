@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="183" viewBox="0 0 480 183" role="img" aria-labelledby="title">
+  <title id="title">六个结点交替重排</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="183" style="fill:var(--paper);stroke:none"/>
+  <text x="58" y="42" font-size="18" class="">原链</text>
+  <circle cx="126" cy="36" r="19" class="plain"/>
+  <text x="126" y="42" font-size="18" class="">1</text>
+  <path d="M146 36h21" class="hi" marker-end="url(#a)"/>
+  <circle cx="189" cy="36" r="19" class="plain"/>
+  <text x="189" y="42" font-size="18" class="">2</text>
+  <path d="M209 36h21" class="hi" marker-end="url(#a)"/>
+  <circle cx="252" cy="36" r="19" class="plain"/>
+  <text x="252" y="42" font-size="18" class="">3</text>
+  <path d="M272 36h21" class="hi" marker-end="url(#a)"/>
+  <circle cx="315" cy="36" r="19" class="selected"/>
+  <text x="315" y="42" font-size="18" class="ink">4</text>
+  <path d="M335 36h21" class="hi" marker-end="url(#a)"/>
+  <circle cx="378" cy="36" r="19" class="selected"/>
+  <text x="378" y="42" font-size="18" class="ink">5</text>
+  <path d="M398 36h21" class="hi" marker-end="url(#a)"/>
+  <circle cx="441" cy="36" r="19" class="selected"/>
+  <text x="441" y="42" font-size="18" class="ink">6</text>
+  <text x="58" y="96" font-size="18" class="">分开后</text>
+  <circle cx="126" cy="90" r="19" class="plain"/>
+  <text x="126" y="96" font-size="18" class="">1</text>
+  <path d="M146 90h21" class="hi" marker-end="url(#a)"/>
+  <circle cx="189" cy="90" r="19" class="plain"/>
+  <text x="189" y="96" font-size="18" class="">2</text>
+  <path d="M209 90h21" class="hi" marker-end="url(#a)"/>
+  <circle cx="252" cy="90" r="19" class="plain"/>
+  <text x="252" y="96" font-size="18" class="">3</text>
+  <circle cx="315" cy="90" r="19" class="selected"/>
+  <text x="315" y="96" font-size="18" class="ink">6</text>
+  <path d="M335 90h21" class="hi" marker-end="url(#a)"/>
+  <circle cx="378" cy="90" r="19" class="selected"/>
+  <text x="378" y="96" font-size="18" class="ink">5</text>
+  <path d="M398 90h21" class="hi" marker-end="url(#a)"/>
+  <circle cx="441" cy="90" r="19" class="selected"/>
+  <text x="441" y="96" font-size="18" class="ink">4</text>
+  <text x="58" y="150" font-size="18" class="">重排后</text>
+  <circle cx="126" cy="144" r="19" class="plain"/>
+  <text x="126" y="150" font-size="18" class="">1</text>
+  <path d="M146 144h21" class="hi" marker-end="url(#a)"/>
+  <circle cx="189" cy="144" r="19" class="selected"/>
+  <text x="189" y="150" font-size="18" class="ink">6</text>
+  <path d="M209 144h21" class="hi" marker-end="url(#a)"/>
+  <circle cx="252" cy="144" r="19" class="plain"/>
+  <text x="252" y="150" font-size="18" class="">2</text>
+  <path d="M272 144h21" class="hi" marker-end="url(#a)"/>
+  <circle cx="315" cy="144" r="19" class="selected"/>
+  <text x="315" y="150" font-size="18" class="ink">5</text>
+  <path d="M335 144h21" class="hi" marker-end="url(#a)"/>
+  <circle cx="378" cy="144" r="19" class="plain"/>
+  <text x="378" y="150" font-size="18" class="">3</text>
+  <path d="M398 144h21" class="hi" marker-end="url(#a)"/>
+  <circle cx="441" cy="144" r="19" class="selected"/>
+  <text x="441" y="150" font-size="18" class="ink">4</text>
+</svg>

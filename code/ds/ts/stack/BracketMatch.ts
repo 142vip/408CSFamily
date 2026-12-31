@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/stack/BracketMatch.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * 括号匹配：从左到右扫描表达式，遇到左括号入栈，遇到右括号与栈顶左括号配对
@@ -24,4 +26,4 @@ function bracketMatch(expr: string): boolean {
 }
 
 for (const expr of ['{[()]}', '{[()}', '(]'])
-  console.log(`${expr} -> ${bracketMatch(expr) ? '匹配' : '不匹配'}`)
+  log(`${expr} -> ${bracketMatch(expr) ? '匹配' : '不匹配'}`)

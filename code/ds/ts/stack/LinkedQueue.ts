@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/stack/LinkedQueue.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * 链式队列（带头结点）：用单链表存储队列
@@ -72,11 +74,11 @@ q.enqueue(10)
 q.enqueue(20)
 q.enqueue(30)
 
-console.log(`队头元素: ${q.getHead()}`)
+log(`队头元素: ${q.getHead()}`)
 
 let x = q.dequeue()
 while (x !== null) {
-  console.log(`出队: ${x}`)
+  log(`出队: ${x}`)
   x = q.dequeue()
 }
-console.log(`全部出队后队空: ${q.empty() ? '是' : '否'}`)
+log(`全部出队后队空: ${q.empty() ? '是' : '否'}`)

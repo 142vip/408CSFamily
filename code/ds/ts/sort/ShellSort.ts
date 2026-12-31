@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/sort/ShellSort.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * 希尔排序：按增量 d 分组做直接插入排序，d 逐步缩小到 1
@@ -19,4 +21,4 @@ export function shellSort(a: number[]): number[] {
   return a
 }
 
-console.log(shellSort([49, 38, 65, 97, 76, 13, 27, 49]))
+log(shellSort([49, 38, 65, 97, 76, 13, 27, 49]))

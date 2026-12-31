@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/stack/SeqStack.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * 顺序栈：用一段连续的存储单元存放栈元素，top 指向栈顶元素，初始为 -1
@@ -69,11 +71,11 @@ s.push(1)
 s.push(2)
 s.push(3)
 
-console.log(`栈顶元素: ${s.getTop()}，栈长: ${s.size()}`)
+log(`栈顶元素: ${s.getTop()}，栈长: ${s.size()}`)
 
 let x = s.pop()
 while (x !== null) {
-  console.log(`出栈: ${x}`)
+  log(`出栈: ${x}`)
   x = s.pop()
 }
-console.log(`出栈后栈空: ${s.empty() ? '是' : '否'}`)
+log(`出栈后栈空: ${s.empty() ? '是' : '否'}`)

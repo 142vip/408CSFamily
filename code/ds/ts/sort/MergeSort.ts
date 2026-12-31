@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/sort/MergeSort.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * 二路归并排序：分治思想，先分别排好左右子区间，再合并两个有序区间
@@ -44,4 +46,4 @@ export function mergeSort(a: number[], tmp: number[] = [], low = 0, high = a.len
 }
 
 const arr = [49, 38, 65, 97, 76, 13, 27, 49]
-console.log(mergeSort(arr, Array.from({ length: arr.length }, () => 0)))
+log(mergeSort(arr, Array.from({ length: arr.length }, () => 0)))

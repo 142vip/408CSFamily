@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/sort/InsertSort.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * 直接插入排序：把 a[i] 插入到已有序的 a[0..i-1] 中
@@ -18,4 +20,4 @@ export function insertSort(a: number[]): number[] {
   return a
 }
 
-console.log(insertSort([49, 38, 65, 97, 76, 13, 27, 49]))
+log(insertSort([49, 38, 65, 97, 76, 13, 27, 49]))

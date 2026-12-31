@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/sort/SelectSort.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * 简单选择排序：每趟从未排序区间中选出最小元素，与区间首元素交换
@@ -20,4 +22,4 @@ export function selectSort(a: number[]): number[] {
   return a
 }
 
-console.log(selectSort([49, 38, 65, 97, 76, 13, 27, 49]))
+log(selectSort([49, 38, 65, 97, 76, 13, 27, 49]))

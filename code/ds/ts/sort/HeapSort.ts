@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/sort/HeapSort.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * 堆排序：大根堆建堆后，反复把堆顶换到末尾并向下调整，得到升序序列
@@ -40,4 +42,4 @@ export function heapSort(a: number[]): number[] {
   return a
 }
 
-console.log(heapSort([49, 38, 65, 97, 76, 13, 27, 49]))
+log(heapSort([49, 38, 65, 97, 76, 13, 27, 49]))

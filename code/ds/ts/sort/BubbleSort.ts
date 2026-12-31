@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/sort/BubbleSort.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * 冒泡排序：每一趟把当前未排序区间的最大元素“冒”到区间末尾
@@ -21,4 +23,4 @@ export function bubbleSort(a: number[]): number[] {
   return a
 }
 
-console.log(bubbleSort([5, 2, 9, 1, 5, 6]))
+log(bubbleSort([5, 2, 9, 1, 5, 6]))

@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/sort/BinaryInsertSort.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * 折半插入排序：用折半查找定位插入位置，再统一后移元素
@@ -25,4 +27,4 @@ export function binaryInsertSort(a: number[]): number[] {
   return a
 }
 
-console.log(binaryInsertSort([49, 38, 65, 97, 76, 13, 27, 49]))
+log(binaryInsertSort([49, 38, 65, 97, 76, 13, 27, 49]))

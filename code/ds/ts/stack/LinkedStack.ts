@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/stack/LinkedStack.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * 链栈：以单链表实现栈，栈顶设在链表头部，不需要头结点
@@ -76,11 +78,11 @@ s.push(10)
 s.push(20)
 s.push(30)
 
-console.log(`栈顶元素: ${s.getTop()}，栈长: ${s.size()}`)
+log(`栈顶元素: ${s.getTop()}，栈长: ${s.size()}`)
 
 let x = s.pop()
 while (x !== null) {
-  console.log(`出栈: ${x}`)
+  log(`出栈: ${x}`)
   x = s.pop()
 }
-console.log(`出栈后栈空: ${s.empty() ? '是' : '否'}`)
+log(`出栈后栈空: ${s.empty() ? '是' : '否'}`)

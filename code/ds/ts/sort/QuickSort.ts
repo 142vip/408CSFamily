@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/sort/QuickSort.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * 快速排序：以区间首元素为基准，划分后递归处理左右子区间
@@ -35,4 +37,4 @@ export function quickSort(a: number[], low = 0, high = a.length - 1): number[] {
   return a
 }
 
-console.log(quickSort([49, 38, 65, 97, 76, 13, 27, 49]))
+log(quickSort([49, 38, 65, 97, 76, 13, 27, 49]))

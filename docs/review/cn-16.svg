@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="142" viewBox="0 0 480 142" role="img" aria-labelledby="title">
+  <title id="title">停等协议的信道利用率</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="142" style="fill:var(--paper);stroke:none"/>
+  <rect x="26" y="42" width="85" height="41" class="selected"/>
+  <text x="68.5" y="68.5" font-size="18" class="ink">发送</text>
+  <rect x="111" y="42" width="340" height="41" class="plain"/>
+  <text x="281" y="68.5" font-size="18" class="">等待确认</text>
+  <text x="29" y="29" font-size="18" class="">0</text>
+  <text x="111" y="29" font-size="18" class="">2</text>
+  <text x="439" y="29" font-size="18" class="">10 ms</text>
+  <path d="M26 93V104H451V93" class="" />
+  <text x="239" y="129" font-size="18" class="">一个停等周期</text>
+</svg>

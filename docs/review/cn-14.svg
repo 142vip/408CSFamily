@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="159" viewBox="0 0 480 159" role="img" aria-labelledby="title">
+  <title id="title">连续 5 个 1 后插入 0</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="159" style="fill:var(--paper);stroke:none"/>
+  <text x="63" y="49" font-size="18" class="">填充前</text>
+  <text x="63" y="124" font-size="18" class="">填充后</text>
+  <rect x="121" y="24" width="47" height="36" class="plain"/>
+  <text x="144.5" y="48" font-size="18" class="">1</text>
+  <rect x="168" y="24" width="47" height="36" class="plain"/>
+  <text x="191.5" y="48" font-size="18" class="">1</text>
+  <rect x="215" y="24" width="47" height="36" class="plain"/>
+  <text x="238.5" y="48" font-size="18" class="">1</text>
+  <rect x="262" y="24" width="47" height="36" class="plain"/>
+  <text x="285.5" y="48" font-size="18" class="">1</text>
+  <rect x="309" y="24" width="47" height="36" class="plain"/>
+  <text x="332.5" y="48" font-size="18" class="">1</text>
+  <rect x="356" y="24" width="47" height="36" class="plain"/>
+  <text x="379.5" y="48" font-size="18" class="">1</text>
+  <rect x="121" y="99" width="47" height="36" class="plain"/>
+  <text x="144.5" y="123" font-size="18" class="">1</text>
+  <rect x="168" y="99" width="47" height="36" class="plain"/>
+  <text x="191.5" y="123" font-size="18" class="">1</text>
+  <rect x="215" y="99" width="47" height="36" class="plain"/>
+  <text x="238.5" y="123" font-size="18" class="">1</text>
+  <rect x="262" y="99" width="47" height="36" class="plain"/>
+  <text x="285.5" y="123" font-size="18" class="">1</text>
+  <rect x="309" y="99" width="47" height="36" class="plain"/>
+  <text x="332.5" y="123" font-size="18" class="">1</text>
+  <rect x="356" y="99" width="47" height="36" class="selected"/>
+  <text x="379.5" y="123" font-size="18" class="ink">0</text>
+  <rect x="403" y="99" width="47" height="36" class="plain"/>
+  <text x="426.5" y="123" font-size="18" class="">1</text>
+  <path d="M380 62L427 97" class="hi" marker-end="url(#a)"/>
+  <path d="M121 68H356" class="dash" />
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="214" viewBox="0 0 480 214" role="img" aria-labelledby="title">
+  <title id="title">从逻辑地址查到物理地址</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="214" style="fill:var(--paper);stroke:none"/>
+  <text x="60" y="44" font-size="18" class="">逻辑地址</text>
+  <rect x="116" y="18" width="146" height="40" class="plain"/>
+  <text x="189" y="44" font-size="18" class="">页号 2</text>
+  <rect x="262" y="18" width="196" height="40" class="selected"/>
+  <text x="360" y="44" font-size="18" class="ink">页内偏移 452</text>
+  <path d="M189 58V87" class="hi" marker-end="url(#a)"/>
+  <rect x="122" y="90" width="134" height="35" class="plain"/>
+  <text x="189" y="113.5" font-size="18" class="">查页表</text>
+  <path d="M189 125V154" class="hi" marker-end="url(#a)"/>
+  <path d="M360 58V154" class="hi" marker-end="url(#a)"/>
+  <text x="411" y="111" font-size="18" class="ink">不变</text>
+  <text x="60" y="182" font-size="18" class="">物理地址</text>
+  <rect x="116" y="156" width="146" height="40" class="plain"/>
+  <text x="189" y="182" font-size="18" class="">页框号 5</text>
+  <rect x="262" y="156" width="196" height="40" class="selected"/>
+  <text x="360" y="182" font-size="18" class="ink">页内偏移 452</text>
+</svg>

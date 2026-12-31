@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="190" viewBox="0 0 480 190" role="img" aria-labelledby="title">
+  <title id="title">SSTF 寻道次序</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="190" style="fill:var(--paper);stroke:none"/>
+  <path d="M42 40H449" class="" />
+  <text x="56" y="28" font-size="18" class="">20</text>
+  <path d="M56 40v115" class="dash" />
+  <text x="146" y="28" font-size="18" class="">30</text>
+  <path d="M146 40v115" class="dash" />
+  <text x="236" y="28" font-size="18" class="">40</text>
+  <path d="M236 40v115" class="dash" />
+  <text x="326" y="28" font-size="18" class="">50</text>
+  <path d="M326 40v115" class="dash" />
+  <text x="416" y="28" font-size="18" class="">60</text>
+  <path d="M416 40v115" class="dash" />
+  <path d="M326 51L416 96" class="hi" marker-end="url(#a)"/>
+  <path d="M416 96L56 154" class="hi" marker-end="url(#a)"/>
+  <text x="420" y="180" font-size="18" class="">柱面号</text>
+  <text x="250" y="78" font-size="18" class="ink">起点</text>
+</svg>

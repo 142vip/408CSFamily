@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="163" viewBox="0 0 480 163" role="img" aria-labelledby="title">
+  <title id="title">等待时间与周转时间</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="163" style="fill:var(--paper);stroke:none"/>
+  <rect x="30" y="47" width="180" height="46" class="plain"/>
+  <text x="120" y="76" font-size="18" class="">就绪队列中等待</text>
+  <rect x="210" y="47" width="240" height="46" class="selected"/>
+  <text x="330" y="76" font-size="18" class="ink">占用 CPU</text>
+  <text x="46" y="32" font-size="18" class="">2</text>
+  <text x="210" y="32" font-size="18" class="">5</text>
+  <text x="444" y="32" font-size="18" class="">9</text>
+  <path d="M30 104V116H450V104" class="" />
+  <text x="240" y="145" font-size="18" class="">周转时间 7</text>
+</svg>

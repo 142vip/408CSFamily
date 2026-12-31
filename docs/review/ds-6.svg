@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="202" viewBox="0 0 480 202" role="img" aria-labelledby="title">
+  <title id="title">无向图与邻接矩阵</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="202" style="fill:var(--paper);stroke:none"/>
+  <path d="M56 54H173L116 154" class="" />
+  <circle cx="56" cy="54" r="19" class="selected"/>
+  <text x="56" y="60" font-size="18" class="ink">A</text>
+  <circle cx="173" cy="54" r="19" class="selected"/>
+  <text x="173" y="60" font-size="18" class="ink">B</text>
+  <circle cx="116" cy="154" r="19" class="plain"/>
+  <text x="116" y="160" font-size="18" class="">C</text>
+  <text x="300" y="32" font-size="18" class="">A</text>
+  <text x="252" y="72" font-size="18" class="">A</text>
+  <rect x="274" y="44" width="52" height="44" class="plain"/>
+  <text x="300" y="72" font-size="18" class="">0</text>
+  <rect x="326" y="44" width="52" height="44" class="selected"/>
+  <text x="352" y="72" font-size="18" class="ink">1</text>
+  <rect x="378" y="44" width="52" height="44" class="plain"/>
+  <text x="404" y="72" font-size="18" class="">0</text>
+  <text x="352" y="32" font-size="18" class="">B</text>
+  <text x="252" y="116" font-size="18" class="">B</text>
+  <rect x="274" y="88" width="52" height="44" class="selected"/>
+  <text x="300" y="116" font-size="18" class="ink">1</text>
+  <rect x="326" y="88" width="52" height="44" class="plain"/>
+  <text x="352" y="116" font-size="18" class="">0</text>
+  <rect x="378" y="88" width="52" height="44" class="plain"/>
+  <text x="404" y="116" font-size="18" class="">1</text>
+  <text x="404" y="32" font-size="18" class="">C</text>
+  <text x="252" y="160" font-size="18" class="">C</text>
+  <rect x="274" y="132" width="52" height="44" class="plain"/>
+  <text x="300" y="160" font-size="18" class="">0</text>
+  <rect x="326" y="132" width="52" height="44" class="plain"/>
+  <text x="352" y="160" font-size="18" class="">1</text>
+  <rect x="378" y="132" width="52" height="44" class="plain"/>
+  <text x="404" y="160" font-size="18" class="">0</text>
+</svg>

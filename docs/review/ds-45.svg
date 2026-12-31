@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="200" viewBox="0 0 480 200" role="img" aria-labelledby="title">
+  <title id="title">在 p 后插入结点 s</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="200" style="fill:var(--paper);stroke:none"/>
+  <rect x="28" y="36" width="62" height="44" class="plain"/>
+  <text x="59" y="64" font-size="18" class="">A</text>
+  <rect x="90" y="36" width="36" height="44" class="plain"/>
+  <text x="108" y="64" font-size="18" class="">•</text>
+  <rect x="354" y="36" width="62" height="44" class="plain"/>
+  <text x="385" y="64" font-size="18" class="">C</text>
+  <rect x="416" y="36" width="36" height="44" class="plain"/>
+  <text x="434" y="64" font-size="18" class="">∧</text>
+  <rect x="189" y="129" width="62" height="44" class="selected"/>
+  <text x="220" y="157" font-size="18" class="ink">B</text>
+  <rect x="251" y="129" width="36" height="44" class="plain"/>
+  <text x="269" y="157" font-size="18" class="">•</text>
+  <path d="M126 58H354" class="dash" />
+  <path d="M269 151H385V83" class="hi" marker-end="url(#a)"/>
+  <path d="M108 59V151H186" class="hi" marker-end="url(#a)"/>
+  <text x="59" y="25" font-size="18" class="">p</text>
+  <text x="220" y="117" font-size="18" class="ink">s</text>
+  <text x="240" y="43" font-size="18" class="">原链接</text>
+  <text x="330" y="178" font-size="21" class="ink">①</text>
+  <text x="147" y="178" font-size="21" class="ink">②</text>
+</svg>

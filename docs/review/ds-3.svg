@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="217" viewBox="0 0 480 217" role="img" aria-labelledby="title">
+  <title id="title">KMP 失配与模式串右移</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="217" style="fill:var(--paper);stroke:none"/>
+  <text x="107" y="25" font-size="16" class="">1</text>
+  <text x="147" y="25" font-size="16" class="">2</text>
+  <text x="187" y="25" font-size="16" class="">3</text>
+  <text x="227" y="25" font-size="16" class="">4</text>
+  <text x="267" y="25" font-size="16" class="">5</text>
+  <text x="307" y="25" font-size="16" class="">6</text>
+  <text x="347" y="25" font-size="16" class="">7</text>
+  <text x="387" y="25" font-size="16" class="">8</text>
+  <text x="427" y="25" font-size="16" class="">9</text>
+  <text x="44" y="57" font-size="18" class="">主串</text>
+  <rect x="87" y="33" width="40" height="36" class="plain"/>
+  <text x="107" y="57" font-size="18" class="">a</text>
+  <rect x="127" y="33" width="40" height="36" class="plain"/>
+  <text x="147" y="57" font-size="18" class="">b</text>
+  <rect x="167" y="33" width="40" height="36" class="plain"/>
+  <text x="187" y="57" font-size="18" class="">a</text>
+  <rect x="207" y="33" width="40" height="36" class="selected"/>
+  <text x="227" y="57" font-size="18" class="ink">a</text>
+  <rect x="247" y="33" width="40" height="36" class="selected"/>
+  <text x="267" y="57" font-size="18" class="ink">b</text>
+  <rect x="287" y="33" width="40" height="36" class="plain"/>
+  <text x="307" y="57" font-size="18" class="">a</text>
+  <rect x="327" y="33" width="40" height="36" class="plain"/>
+  <text x="347" y="57" font-size="18" class="">a</text>
+  <rect x="367" y="33" width="40" height="36" class="plain"/>
+  <text x="387" y="57" font-size="18" class="">b</text>
+  <rect x="407" y="33" width="40" height="36" class="plain"/>
+  <text x="427" y="57" font-size="18" class="">c</text>
+  <text x="44" y="105" font-size="18" class="">失配</text>
+  <rect x="87" y="81" width="40" height="36" class="plain"/>
+  <text x="107" y="105" font-size="18" class="">a</text>
+  <rect x="127" y="81" width="40" height="36" class="plain"/>
+  <text x="147" y="105" font-size="18" class="">b</text>
+  <rect x="167" y="81" width="40" height="36" class="plain"/>
+  <text x="187" y="105" font-size="18" class="">a</text>
+  <rect x="207" y="81" width="40" height="36" class="selected"/>
+  <text x="227" y="105" font-size="18" class="ink">a</text>
+  <rect x="247" y="81" width="40" height="36" class="selected"/>
+  <text x="267" y="105" font-size="18" class="ink">b</text>
+  <rect x="287" y="81" width="40" height="36" class="plain"/>
+  <text x="307" y="105" font-size="18" class="">c</text>
+  <text x="44" y="164" font-size="18" class="">右移后</text>
+  <rect x="207" y="140" width="40" height="36" class="selected"/>
+  <text x="227" y="164" font-size="18" class="ink">a</text>
+  <rect x="247" y="140" width="40" height="36" class="selected"/>
+  <text x="267" y="164" font-size="18" class="ink">b</text>
+  <rect x="287" y="140" width="40" height="36" class="plain"/>
+  <text x="307" y="164" font-size="18" class="">a</text>
+  <rect x="327" y="140" width="40" height="36" class="plain"/>
+  <text x="347" y="164" font-size="18" class="">a</text>
+  <rect x="367" y="140" width="40" height="36" class="plain"/>
+  <text x="387" y="164" font-size="18" class="">b</text>
+  <rect x="407" y="140" width="40" height="36" class="plain"/>
+  <text x="427" y="164" font-size="18" class="">c</text>
+  <path d="M287 29V182M327 29V182" class="dash" />
+  <path d="M307 204V179" class="hi" marker-end="url(#a)"/>
+  <text x="213" y="202" font-size="18" class="ink">继续比较</text>
+</svg>

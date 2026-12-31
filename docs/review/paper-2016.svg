@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="201" viewBox="0 0 480 201" role="img" aria-labelledby="title">
+  <title id="title">从虚拟地址到 Cache 的三次划分</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="201" style="fill:var(--paper);stroke:none"/>
+  <text x="66" y="46" font-size="18" class="">虚拟地址</text>
+  <rect x="118" y="20" width="208" height="40" class="plain"/>
+  <text x="222" y="46" font-size="18" class="">虚页号 19</text>
+  <rect x="326" y="20" width="131" height="40" class="selected"/>
+  <text x="391.5" y="46" font-size="18" class="ink">偏移 13</text>
+  <text x="66" y="110" font-size="18" class="">物理地址</text>
+  <rect x="199" y="84" width="127" height="40" class="plain"/>
+  <text x="262.5" y="110" font-size="18" class="">页框号 11</text>
+  <rect x="326" y="84" width="131" height="40" class="selected"/>
+  <text x="391.5" y="110" font-size="18" class="ink">偏移 13</text>
+  <path d="M391 61V82" class="hi" marker-end="url(#a)"/>
+  <text x="66" y="173" font-size="18" class="">Cache</text>
+  <rect x="199" y="147" width="92" height="40" class="plain"/>
+  <text x="245" y="173" font-size="18" class="">标记 9</text>
+  <rect x="291" y="147" width="92" height="40" class="plain"/>
+  <text x="337" y="173" font-size="18" class="">组号 9</text>
+  <rect x="383" y="147" width="74" height="40" class="plain"/>
+  <text x="420" y="173" font-size="18" class="">偏移 6</text>
+</svg>

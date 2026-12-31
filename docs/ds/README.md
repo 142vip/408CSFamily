@@ -36,6 +36,7 @@ permalink: /ds/
 - [顺序存储结构](/ds/stack-queue/queue-sequential-storage.html)
 - [链式存储结构](/ds/stack-queue/queue-chained-storage.html)
 - [栈VS队列补充](/ds/stack-queue/stack-vs-queue.html)
+- [数组与矩阵存储](/ds/stack-queue/array-storage.html)
 
 ### 串
 
@@ -140,7 +141,7 @@ root(数据结构考试大纲)
 
 （六）栈、队列和数组的应用
 
-对应笔记：[栈](/ds/stack-queue/stack-basic-concepts.html)、[队列](/ds/stack-queue/queue-basic-concepts.html)、[栈VS队列补充](/ds/stack-queue/stack-vs-queue.html)
+对应笔记：[栈](/ds/stack-queue/stack-basic-concepts.html)、[队列](/ds/stack-queue/queue-basic-concepts.html)、[栈VS队列补充](/ds/stack-queue/stack-vs-queue.html)、[数组与矩阵存储](/ds/stack-queue/array-storage.html)
 
 #### 四、树与二叉树
 

@@ -1,12 +1,13 @@
-import { defineVipSidebarConfig } from '@142vip/vuepress'
+import type { SidebarArrayOptions } from '@142vip/vuepress'
 
 /**
  * 数据结构
  */
-export const DsSidebar = defineVipSidebarConfig([
+export const DsSidebar = [
   {
     text: '基础入门',
-    collapsible: false,
+    icon: 'lucide:book-open',
+    collapsible: true,
     children: [
       { text: '基本概念', link: '/ds/introduction-basic-concepts.html' },
       { text: '三要素', link: '/ds/introduction-three-elements.html' },
@@ -15,7 +16,8 @@ export const DsSidebar = defineVipSidebarConfig([
   },
   {
     text: '线性表',
-    collapsible: false,
+    icon: 'lucide:list',
+    collapsible: true,
     children: [
       { text: '基础概念和操作', link: '/ds/linear-table/basic-concepts.html' },
       { text: '顺序表示', link: '/ds/linear-table/sequential-representation.html' },
@@ -25,7 +27,8 @@ export const DsSidebar = defineVipSidebarConfig([
   },
   {
     text: '栈',
-    collapsible: false,
+    icon: 'lucide:layers',
+    collapsible: true,
     children: [
       { text: '基本概念和操作', link: '/ds/stack-queue/stack-basic-concepts.html' },
       { text: '顺序存储结构', link: '/ds/stack-queue/stack-sequential-storage.html' },
@@ -33,18 +36,21 @@ export const DsSidebar = defineVipSidebarConfig([
     ],
   },
   {
-    text: '队列',
-    collapsible: false,
+    text: '队列和数组',
+    icon: 'lucide:list-end',
+    collapsible: true,
     children: [
       { text: '基本概念和操作', link: '/ds/stack-queue/queue-basic-concepts.html' },
       { text: '顺序存储结构', link: '/ds/stack-queue/queue-sequential-storage.html' },
       { text: '链式存储结构', link: '/ds/stack-queue/queue-chained-storage.html' },
       { text: '栈VS队列补充', link: '/ds/stack-queue/stack-vs-queue.html' },
+      { text: '数组与矩阵存储', link: '/ds/stack-queue/array-storage.html' },
     ],
   },
   {
     text: '串',
-    collapsible: false,
+    icon: 'lucide:type',
+    collapsible: true,
     children: [
       { text: '基本概念', link: '/ds/string/base-concept.html' },
       { text: '简单的模式匹配', link: '/ds/string/simple-pattern-matching.html' },
@@ -54,7 +60,8 @@ export const DsSidebar = defineVipSidebarConfig([
   },
   {
     text: '树和二叉树',
-    collapsible: false,
+    icon: 'lucide:list-tree',
+    collapsible: true,
     children: [
       { text: '基本概念', link: '/ds/tree/base-concept.html' },
       { text: '二叉树', link: '/ds/tree/binary-tree.html' },
@@ -67,7 +74,8 @@ export const DsSidebar = defineVipSidebarConfig([
   },
   {
     text: '图论',
-    collapsible: false,
+    icon: 'lucide:waypoints',
+    collapsible: true,
     children: [
       { text: '基本概念', link: '/ds/graph/base-concept.html' },
       { text: '图的存储', link: '/ds/graph/store.html' },
@@ -78,7 +86,8 @@ export const DsSidebar = defineVipSidebarConfig([
   },
   {
     text: '查找',
-    collapsible: false,
+    icon: 'lucide:search',
+    collapsible: true,
     children: [
       { text: '基本概念', link: '/ds/search-algorithm/base-concept.html' },
       { text: '顺序查找', link: '/ds/search-algorithm/order-search.html' },
@@ -90,7 +99,8 @@ export const DsSidebar = defineVipSidebarConfig([
   },
   {
     text: '排序',
-    collapsible: false,
+    icon: 'lucide:arrow-up-down',
+    collapsible: true,
     children: [
       { text: '基本概念', link: '/ds/sort-algorithm/base-concept.html' },
       { text: '插入排序', link: '/ds/sort-algorithm/insert-sort.html' },
@@ -102,4 +112,4 @@ export const DsSidebar = defineVipSidebarConfig([
       { text: '一些总结', link: '/ds/sort-algorithm/summary.html' },
     ],
   },
-])
+] satisfies SidebarArrayOptions

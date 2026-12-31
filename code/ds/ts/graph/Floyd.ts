@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/graph/Floyd.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * Floyd 算法：三重循环求任意两点最短路径，时间复杂度 O(n^3)，允许负权边但不允许负权回路
@@ -36,8 +38,8 @@ for (let k = 0; k < n; k++) {
   }
 }
 
-console.log('最终最短路径矩阵：')
-for (let i = 0; i < n; i++) console.log(dist[i].join(' '))
+log('最终最短路径矩阵：')
+for (let i = 0; i < n; i++) log(dist[i].join(' '))
 /**
  * 输出：0 4 6 / 5 0 2 / 3 7 0
  */
@@ -53,6 +55,6 @@ for (let i = 0; i < n; i++) {
         break
       cur = next[cur][j]
     }
-    console.log(`${i} 到 ${j} 路径：${route.join(' -> ')}`)
+    log(`${i} 到 ${j} 路径：${route.join(' -> ')}`)
   }
 }

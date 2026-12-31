@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/list/LinkedList.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * 单链表（带头结点）：头结点的数据域不存有效元素，统一第一个位置的插入和删除操作
@@ -152,17 +154,17 @@ class LinkedList {
 
 const L = new LinkedList()
 L.createByTail([1, 2, 3])
-console.log(`尾插法建立: ${L.toString()}`)
+log(`尾插法建立: ${L.toString()}`)
 
 L.listInsert(2, 99)
-console.log(`在第 2 个位置插入 99: ${L.toString()}`)
+log(`在第 2 个位置插入 99: ${L.toString()}`)
 
-console.log(`第 3 个元素: ${L.getElem(3)}`)
-console.log(`值为 3 的位序: ${L.locateElem(3)}`)
+log(`第 3 个元素: ${L.getElem(3)}`)
+log(`值为 3 的位序: ${L.locateElem(3)}`)
 
 const deleted = L.listDelete(2)
-console.log(`删除第 2 个元素: ${deleted}，当前表长: ${L.size()}`)
-console.log(`删除后链表: ${L.toString()}`)
+log(`删除第 2 个元素: ${deleted}，当前表长: ${L.size()}`)
+log(`删除后链表: ${L.toString()}`)
 
 L.createByHead([1, 2, 3])
-console.log(`头插法建立: ${L.toString()}`)
+log(`头插法建立: ${L.toString()}`)

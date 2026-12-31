@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/graph/Dijkstra.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * Dijkstra 算法：邻接矩阵 + 一维距离数组，求单源最短路径，时间复杂度 O(n^2)
@@ -50,5 +52,5 @@ for (let i = 0; i < n; i++) {
   for (let cur = i; cur !== -1; cur = path[cur]) route.push(cur)
   route.reverse()
   const text = route.map(v => `v${v}`).join(' -> ')
-  console.log(`v${src} 到 v${i} 最短距离：${dist[i]}，路径：${text}`)
+  log(`v${src} 到 v${i} 最短距离：${dist[i]}，路径：${text}`)
 }

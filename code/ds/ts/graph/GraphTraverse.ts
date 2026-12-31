@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/graph/GraphTraverse.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * 图的遍历：邻接表上的广度优先搜索（BFS）与深度优先搜索（DFS）
@@ -43,7 +45,7 @@ for (const [u, v] of edges) {
   adj[u].push(v)
   adj[v].push(u)
 }
-console.log(`BFS：${bfs(adj, 0, Array.from({ length: n }, () => false)).join(' ')}`)
+log(`BFS：${bfs(adj, 0, Array.from({ length: n }, () => false)).join(' ')}`)
 const dfsOrder: number[] = []
 dfs(adj, 0, Array.from({ length: n }, () => false), dfsOrder)
-console.log(`DFS：${dfsOrder.join(' ')}`)
+log(`DFS：${dfsOrder.join(' ')}`)

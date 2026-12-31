@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/graph/Kruskal.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * Kruskal 算法：边按权值排序 + 并查集判环，时间复杂度 O(e log e)，适合稀疏图
@@ -48,13 +50,13 @@ for (const e of edges) {
   fa[ru] = rv // 合并两个连通分量
   total += e.w
   count++
-  console.log(`选边 <${e.u}, ${e.v}> 权值 ${e.w}`)
+  log(`选边 <${e.u}, ${e.v}> 权值 ${e.w}`)
   if (count === n - 1)
     break // 选够 n - 1 条边即可结束
 }
 if (count < n - 1) {
-  console.log('图不连通，不存在生成树')
+  log('图不连通，不存在生成树')
 }
 else {
-  console.log(`最小生成树权值和：${total}`) // 10
+  log(`最小生成树权值和：${total}`) // 10
 }

@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/graph/Prim.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * Prim 算法：从顶点出发每次选权值最小的生成树边，时间复杂度 O(n^2)，适合稠密图
@@ -31,12 +33,12 @@ for (let round = 0; round < n; round++) {
       u = i
   }
   if (lowcost[u] === INF) {
-    console.log('图不连通，不存在生成树')
+    log('图不连通，不存在生成树')
     break
   }
   inTree[u] = true
   if (parentVertex[u] !== -1) {
-    console.log(`选边 <${parentVertex[u]}, ${u}> 权值 ${lowcost[u]}`)
+    log(`选边 <${parentVertex[u]}, ${u}> 权值 ${lowcost[u]}`)
     total += lowcost[u]
   }
 
@@ -49,4 +51,4 @@ for (let round = 0; round < n; round++) {
   }
 }
 /* 10 */
-console.log(`最小生成树权值和：${total}`)
+log(`最小生成树权值和：${total}`)

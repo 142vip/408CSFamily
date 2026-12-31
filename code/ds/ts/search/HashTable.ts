@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/search/HashTable.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * 散列表：除留余数法 + 线性探测法（开放定址），演示插入、查找与查找成功 ASL
@@ -44,14 +46,14 @@ const keys = [19, 14, 23, 1, 68, 20, 84, 27, 55, 11, 10, 79]
 for (const key of keys) insertKey(table, key)
 
 const cells = table.map((v, i) => `${i}:${v === EMPTY ? '空' : v}`)
-console.log('散列表（下标 0 ~ 12）：')
-console.log(cells.join('  '))
+log('散列表（下标 0 ~ 12）：')
+log(cells.join('  '))
 
 let total = 0
 for (const key of keys) {
   const count = searchKey(table, key)
-  console.log(`查找 ${key} 比较 ${count} 次`)
+  log(`查找 ${key} 比较 ${count} 次`)
   total += count
 }
 /* 2.5 */
-console.log(`ASL(成功) = ${total} / ${keys.length} = ${total / keys.length}`)
+log(`ASL(成功) = ${total} / ${keys.length} = ${total / keys.length}`)

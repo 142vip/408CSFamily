@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/graph/TopologicalSort.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * 拓扑排序（Kahn 算法）：邻接表 + 入度数组 + 队列，时间复杂度 O(n + e)
@@ -36,8 +38,8 @@ function topoSort(n: number, edges: Array<[number, number]>): number[] {
 const edges: Array<[number, number]> = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [4, 5]]
 const order = topoSort(6, edges)
 if (order.length === 0) {
-  console.log('图中存在环，无法进行拓扑排序')
+  log('图中存在环，无法进行拓扑排序')
 }
 else {
-  console.log(order.join(' ')) // 输出：0 1 2 3 4 5
+  log(order.join(' ')) // 输出：0 1 2 3 4 5
 }

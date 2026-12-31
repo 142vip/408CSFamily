@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/list/SeqList.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * 顺序表：用一段地址连续的存储单元依次存放线性表中的元素
@@ -93,11 +95,11 @@ L.listInsert(2, 20)
 L.listInsert(3, 30)
 /* 在第 2 个位置插入 15 */
 L.listInsert(2, 15)
-console.log(`插入后顺序表: ${L.toString()}`)
+log(`插入后顺序表: ${L.toString()}`)
 
-console.log(`位序 2 的元素: ${L.getElem(2)}`)
-console.log(`值为 30 的位序: ${L.locateElem(30)}`)
+log(`位序 2 的元素: ${L.getElem(2)}`)
+log(`值为 30 的位序: ${L.locateElem(30)}`)
 
 const deleted = L.listDelete(3)
-console.log(`删除第 3 个元素: ${deleted}，当前表长: ${L.size()}`)
-console.log(`删除后顺序表: ${L.toString()}`)
+log(`删除第 3 个元素: ${deleted}，当前表长: ${L.size()}`)
+log(`删除后顺序表: ${L.toString()}`)

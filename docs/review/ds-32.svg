@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="205" viewBox="0 0 480 205" role="img" aria-labelledby="title">
+  <title id="title">循环队列绕回数组起点</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="205" style="fill:var(--paper);stroke:none"/>
+  <text x="60" y="31" font-size="18" class="">0</text>
+  <text x="132" y="31" font-size="18" class="">1</text>
+  <text x="204" y="31" font-size="18" class="">2</text>
+  <text x="276" y="31" font-size="18" class="">3</text>
+  <text x="348" y="31" font-size="18" class="">4</text>
+  <text x="420" y="31" font-size="18" class="">5</text>
+  <rect x="24" y="48" width="72" height="42" class="plain"/>
+  <text x="60" y="75" font-size="18" class="">g</text>
+  <rect x="96" y="48" width="72" height="42" class="plain"/>
+  <text x="132" y="75" font-size="18" class="">h</text>
+  <rect x="168" y="48" width="72" height="42" class="selected"/>
+  <rect x="240" y="48" width="72" height="42" class="selected"/>
+  <text x="276" y="75" font-size="18" class="ink">d</text>
+  <rect x="312" y="48" width="72" height="42" class="plain"/>
+  <text x="348" y="75" font-size="18" class="">e</text>
+  <rect x="384" y="48" width="72" height="42" class="plain"/>
+  <text x="420" y="75" font-size="18" class="">f</text>
+  <path d="M420 94V125H60V94" class="hi" marker-end="url(#a)"/>
+  <path d="M204 161V94" class="hi" marker-end="url(#a)"/>
+  <path d="M276 161V94" class="hi" marker-end="url(#a)"/>
+  <text x="204" y="185" font-size="18" class="ink">rear</text>
+  <text x="276" y="185" font-size="18" class="ink">front</text>
+</svg>

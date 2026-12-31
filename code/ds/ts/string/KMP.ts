@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/string/KMP.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * KMP 算法：模式串下标从 1 开始，失配时主串指针不回溯
@@ -51,6 +53,6 @@ export function indexKMP(text: string, pattern: string, next: number[]): number 
 const pattern = 'abaabc'
 const next = buildNext(pattern)
 /* 0 1 1 2 2 3 */
-console.log(next.slice(1).join(' '))
+log(next.slice(1).join(' '))
 /* 输出 6 */
-console.log(indexKMP('ababaabaabc', pattern, next))
+log(indexKMP('ababaabaabc', pattern, next))

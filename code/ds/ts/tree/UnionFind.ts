@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/tree/UnionFind.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * 并查集：用树的双亲表示法存储，查找带路径压缩，合并带按秩合并
@@ -66,11 +68,11 @@ const uf = new UnionFind(8)
 const pairs: Array<[number, number]> = [[0, 1], [2, 3], [4, 5], [6, 7], [1, 3], [5, 7], [3, 5]]
 for (const [a, b] of pairs) {
   if (uf.same(a, b)) {
-    console.log(`(${a}, ${b}) 已在同一集合，跳过`)
+    log(`(${a}, ${b}) 已在同一集合，跳过`)
     continue
   }
   uf.unite(a, b)
-  console.log(`合并 (${a}, ${b})，集合大小：${uf.setSize(a)}`)
+  log(`合并 (${a}, ${b})，集合大小：${uf.setSize(a)}`)
 }
 /* 是 */
-console.log(`0 和 7 是否连通：${uf.same(0, 7) ? '是' : '否'}`)
+log(`0 和 7 是否连通：${uf.same(0, 7) ? '是' : '否'}`)

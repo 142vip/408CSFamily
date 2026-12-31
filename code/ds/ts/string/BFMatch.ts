@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/string/BFMatch.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * 朴素模式匹配（BF）：逐轮比较，失配时主串指针回溯（下标从 1 开始）
@@ -23,4 +25,4 @@ export function indexBF(text: string, pattern: string): number {
 }
 
 /* 输出 3 */
-console.log(indexBF('abababc', 'ababc'))
+log(indexBF('abababc', 'ababc'))

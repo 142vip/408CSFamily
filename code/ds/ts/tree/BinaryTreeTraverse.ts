@@ -1,3 +1,5 @@
+import { log } from 'node:console'
+
 // 运行：node code/ds/ts/tree/BinaryTreeTraverse.ts（Node.js 23.6+ 可直接运行 TypeScript）
 /**
  * 二叉树的四种遍历：先序、中序、后序递归遍历与层次遍历
@@ -86,10 +88,10 @@ preOrder(a, pre)
 inOrder(a, ino)
 postOrder(a, post)
 /* ABDEC */
-console.log(`先序：${pre.join('')}`)
+log(`先序：${pre.join('')}`)
 /* DBEAC */
-console.log(`中序：${ino.join('')}`)
+log(`中序：${ino.join('')}`)
 /* DEBCA */
-console.log(`后序：${post.join('')}`)
+log(`后序：${post.join('')}`)
 /* ABCDE */
-console.log(`层次：${levelOrder(a)}`)
+log(`层次：${levelOrder(a)}`)

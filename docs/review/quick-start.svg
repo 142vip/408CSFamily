@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="182" viewBox="0 0 480 182" role="img" aria-labelledby="title">
+  <title id="title">连续 4 KiB 数据跨过的 Cache 行</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="182" style="fill:var(--paper);stroke:none"/>
+  <text x="140" y="29" font-size="16" class="">行 1</text>
+  <text x="211" y="29" font-size="16" class="">行 2</text>
+  <text x="282" y="29" font-size="16" class="">…</text>
+  <text x="353" y="29" font-size="16" class="">行 64</text>
+  <text x="424" y="29" font-size="16" class="">行 65</text>
+  <text x="56" y="77" font-size="18" class="">按行对齐</text>
+  <text x="56" y="142" font-size="18" class="">偏移 1 B</text>
+  <rect x="105" y="49" width="71" height="43" class="selected"/>
+  <text x="140.5" y="76.5" font-size="18" class="ink">64</text>
+  <rect x="176" y="49" width="71" height="43" class="selected"/>
+  <text x="211.5" y="76.5" font-size="18" class="ink">64</text>
+  <rect x="247" y="49" width="71" height="43" class="selected"/>
+  <text x="282.5" y="76.5" font-size="18" class="ink">…</text>
+  <rect x="318" y="49" width="71" height="43" class="selected"/>
+  <text x="353.5" y="76.5" font-size="18" class="ink">64</text>
+  <rect x="389" y="49" width="71" height="43" class="plain"/>
+  <rect x="105" y="113" width="71" height="43" class="selected"/>
+  <text x="140.5" y="140.5" font-size="18" class="ink">63</text>
+  <rect x="176" y="113" width="71" height="43" class="selected"/>
+  <text x="211.5" y="140.5" font-size="18" class="ink">64</text>
+  <rect x="247" y="113" width="71" height="43" class="selected"/>
+  <text x="282.5" y="140.5" font-size="18" class="ink">…</text>
+  <rect x="318" y="113" width="71" height="43" class="selected"/>
+  <text x="353.5" y="140.5" font-size="18" class="ink">64</text>
+  <rect x="389" y="113" width="71" height="43" class="selected"/>
+  <text x="424.5" y="140.5" font-size="18" class="ink">1</text>
+</svg>

@@ -47,6 +47,22 @@
     </div>
 </div>
 
+<!-- #region study-intro -->
+
+## 写最前面
+
+我把这份笔记叫作 `408CSFamily`，也就是计算机专业课的「全家桶」。408 是考研科目「计算机学科专业基础」的代码，考的是数据结构、操作系统、计算机组成原理和计算机网络。备考时要算的缓存命中率、要画的 TCP 时序图，工作以后排查性能问题时还会碰到。
+
+这些笔记大多来自我自己的学习记录和资料整理。上班以后，能坐下来一口气读完一章的时间不多。我习惯把一道没做对的题留到第二天，先不翻答案，看看自己到底卡在哪一步。发现题目或推导有误，欢迎在仓库提 Issue 或 Pull Request，记得附上年份、题号或文章标题。
+
+**阅读之前必看：**
+
+- 用 `Ctrl + F`（macOS 用 `Command + F`）查找本页内容，跨章节查找用右上角的搜索框。大纲版和公众号版只列条目，读正文请看[站点版](https://408.142vip.cn/learning-path/site.html)。
+- 建议先学**数据结构**，再交叉复习**操作系统**和**计算机组成原理**，最后学**计算机网络**。
+- **抓大放小，先易后难，反复练习。** 看懂解析后，把答案遮住再算一遍。换个条件还能做对，才算真正掌握。
+
+<!-- #endregion study-intro -->
+
 <!-- #region quick-start -->
 
 ## 在线浏览
@@ -55,8 +71,7 @@
 
 > 主站访问较慢或打不开时，可以使用以下托管地址
 
-- GitHub：<https://142vip.github.io/408CSFamily>
-- Netlify：<https://408-family.netlify.app>
+- Netlify 备用：<https://408-family.netlify.app>
 
 ## 学习资料
 
@@ -111,6 +126,7 @@
 - [顺序存储结构](docs/ds/栈和队列/5.队列的顺序存储结构.md)
 - [链式存储结构](docs/ds/栈和队列/6.队列的链式存储结构.md)
 - [栈VS队列补充](docs/ds/栈和队列/7.栈VS队列补充.md)
+- [数组与矩阵存储](docs/ds/栈和队列/8.数组与矩阵存储.md)
 
 ### 串
 
@@ -323,13 +339,50 @@
 
 <!-- #endregion quick-start -->
 
+## 本地预览与发布
+
+本站使用 `@142vip/vuepress@0.0.1-alpha.37` 提供的 `vuepress` 命令，无需全局安装。请在仓库根目录运行，文章地址由各页的 `permalink` 决定。
+
+```sh
+./scripts/ci
+pnpm dev
+```
+
+打开 <http://localhost:7200/>。保存文章后，正文和搜索索引会自动更新，无需手动设置 `hotReload`。修改 `vuepress.config.ts` 或它导入的配置文件时，开发服务会自动重启。导航和侧栏在 `.vuepress/config/sidebar.ts` 中维护，年份菜单按启动时读取的试卷文件生成，新增整卷后重启预览。
+
+`pnpm build` 构建根路径版本，`pnpm build:proxy` 构建仓库子路径版本。除学习路线站点版外，正文链接写成站内永久地址，不加仓库名；例如 `/quick-start.html` 会随部署路径自动补上前缀。只发布 `.vuepress/dist/`，不要把变更记录和审校笔记放进公开目录。
+
+## 维护学习路线
+
+四科和历年真题按 `learning-path/outline.md` 排列。`site.md` 使用官网绝对地址，例如 `https://408.142vip.cn/past-exams/2026.html`。`wechat.md` 暂时保留纯文字。学习路线页的四张导图从大纲读取内容：二级标题写科目和分值，三级标题写章节，无序列表写考点。修改后检查章节展开、收起和全屏显示，无需另写 Mermaid 源码。
+
+## 编写知识点
+
+- 表格默认居中。文字较多时，在表前单独加一行 `<!-- vip-table align=left fixed-first -->`，横向滚动时仍能看到第一列。示例见[数组与矩阵存储](docs/ds/栈和队列/8.数组与矩阵存储.md)。
+- 流程图和时序图写在 `mermaid` 代码块中。核对明暗模式、手机全屏和缩放，示例见[操作系统引论](docs/os/系统概述/1.操作系统引论.md)。
+- 已有实现直接引用，例如 `@[code ts](@ds/ts/sort/RadixSort.ts)` 对应 `code/ds/ts/sort/RadixSort.ts`。修改示例后运行该文件，再检查正文中的输出。
+
+## 真题校对
+
+修改整卷或章节练习后，在仓库根目录运行 `node scripts/check-exams.mjs`。脚本按年份和题号检查题量、选项、参考答案、解析和本地题图，并比对同一题在章节和整卷中的内容。脚本不判断解题过程是否正确。
+
+题干用正文排版，只有电路、拓扑等必要图示单独插图。题目与配套解析不一致时，在核算记录中说明取舍。试卷只保留解题所需的条件和假设。调整答案表前，先核对原始资料，再检查同题的章节练习。
+
+逐题核算记录与[版本取舍](learning-path/exam-audit/README.md)仅供校对，不参与站点构建。改动公式、题设或答案时，同步检查记录中的中间值。
+
+题号链接写成 `/past-exams/2025.html#q47`。构建时会给每道题生成 `q` 加题号的锚点，不要在试卷正文重复添加。修改题号后，核对首页和笔记里的题目链接。
+
+年份页保留 `containerClass: exam-paper` 和一级标题。打印入口只放在卷首，不放进目录。浏览器直接打印和「试题版」都隐藏答案；「解析版」显示 40 道选择题的解析和 7 道综合题的答案要点。改动样式后，检查两种 A4 预览中的标题居中、表格对齐和无边框题图，并确认关闭预览后作答状态不变。
+
 <!-- #region we-media -->
+
+<!-- #region vip-thanks -->
 
 ## 赞赏列表
 
-以下排名不分先后， **赞赏过的一定要微信跟我说呀！！！！！！**
+感谢以下读者对项目的支持，排名不分先后。
 
-<div>
+<div class="study-supporters">
   <a href="https://github.com/ChiefPing" target="_blank" style="margin: 5px">
     <img
         src="https://avatars2.githubusercontent.com/u/34122068?s=460&v=4"
@@ -346,97 +399,77 @@
   </a>
 </div>
 
+<!-- #endregion vip-thanks -->
+
 ## 赞助商
 
-以下排名不分先后! 还木有收到赞助，哈哈哈，先留坑
-
-## 贡献
-
-> 感谢所有参与仓库建设的开发者
-
-<a href="https://github.com/142vip/408CSFamily/graphs/contributors">
-  <img
-    src="https://contrib.rocks/image?repo=142vip/408CSFamily"
-    alt="感谢向仓库提交PR的所有开发者"
-    title="408CSFamily"
-  />
-</a>
-
-## 趋势
-
-<div style="text-align: center" align="center">
-    <img
-        src="https://api.star-history.com/svg?repos=142vip%2Fcore-x%2C142vip%2F408csfamily%2C142vip%2Fjavascriptcollection&type=Date&sealed_token=iaO-GLnvLpYHibmRk7lxdWHU5MRcN8yp072DbAkSuka6yVP87RCc245bDe_8qXluQuI-105rgdN5qw_G7omm8P05FDOB4ir6De_EdwCOyZUuxWCQE-LfbA"
-        alt="Star History"
-        style="border-radius: 5px"
-    >
-</div>
+以下排名不分先后。目前还没有收到赞助，位置先留着。
 
 ## 联系作者
 
-若系列文章对你有所帮助，欢迎订阅公众号或微信”骚扰“，获取更多内容。**商务合作请备注来意**
+如果这些内容对你有帮助，欢迎关注公众号，或加微信交流。**商务合作请备注来意。**
 
-<div style="text-align: center;margin: 10px" id="we-media-container">
-    <div align="center" >
-            <img src="https://cdn.statically.io/gh/142vip/cdn_service@main/apps/media/wechat/main-code.png"
-                width="auto"
-                style="margin:5px;border-radius: 5px"
-                title="关注微信公众号或添加好友联系储凡" alt="关注微信公众号或添加好友联系储凡"/>
-    </div>
-    <div style="text-align: center;padding: 5px" align="center">
-        <a
-          href="https://github.com/mmdapl"
-          rel="nofollow noreferrer"
-          target="_blank"
-          title="点击跳转Github主页"
-        >
-          <img src="https://cdn.statically.io/gh/142vip/cdn_service@main/apps/media/svg/github.svg" alt="CSDN" title="CSDN"
-            style="margin: 5px;width: 24px;height: 24px;">
-        </a>
-        <a
-          href="https://gitee.com/Mmdapl"
-          rel="nofollow noreferrer"
-          target="_blank"
-          title="点击跳转码云主页"
-        >
-          <img src="https://cdn.statically.io/gh/142vip/cdn_service@main/apps/media/svg/gitee.svg" alt="Gitee" title="Gitee"
-            style="margin: 5px;width: 24px;height: 24px;">
-        </a>
-        <a
-          href="https://juejin.im/user/448256476724807"
-          rel="nofollow noreferrer"
-          target="_blank"
-          title="点击跳转掘金主页"
-        >
-          <img src="https://cdn.statically.io/gh/142vip/cdn_service@main/apps/media/svg/juejin.svg" alt="掘金"
-            style="margin: 5px;width: 24px;height: 24px;">
-        </a>
-        <a
-          href="https://space.bilibili.com/350937042"
-          rel="nofollow noreferrer"
-          target="_blank"
-          title="点击跳转B站主页"
-        >
-          <img
-            src="https://cdn.statically.io/gh/142vip/cdn_service@main/apps/media/svg/bilibili.svg"
-            alt="Bilibili"
-            style="margin: 5px;width: 24px;height: 24px;">
-        </a>
-        <a
-          href="https://blog.csdn.net/Mmdapl"
-          rel="nofollow noreferrer"
-          target="_blank"
-          title="点击跳转CSDN博客主页"
-        >
-          <img
-            src="https://cdn.statically.io/gh/142vip/cdn_service@main/apps/media/svg/csdn.svg"
-            title="点击跳转CSDN博客主页" alt="CSDN"
-            style="margin: 5px;width: 24px;height: 24px;"
-          >
-        </a>
-    </div>
+<div align="center" id="we-media-container">
+<!-- #region vip-qrcodes -->
+<img src="https://cdn.statically.io/gh/142vip/cdn_service@main/apps/media/wechat/chu-fan-code-450x450.webp" width="152" alt="关注公众号">
+<img src="https://cdn.statically.io/gh/142vip/cdn_service@main/apps/media/wechat/chu-fan-443-450x450.jpg" width="152" alt="添加微信好友">
+<!-- #endregion vip-qrcodes -->
+<!-- #region vip-platforms -->
+<div style="text-align: center;padding: 5px" align="center">
+    <a
+      href="https://github.com/mmdapl"
+      rel="nofollow noreferrer"
+      target="_blank"
+      title="GitHub 主页"
+    >
+      <img src="https://cdn.statically.io/gh/142vip/cdn_service@main/apps/media/svg/github.svg" alt="GitHub" title="GitHub"
+        style="margin: 5px;width: 24px;height: 24px;">
+    </a>
+    <a
+      href="https://gitee.com/Mmdapl"
+      rel="nofollow noreferrer"
+      target="_blank"
+      title="点击跳转码云主页"
+    >
+      <img src="https://cdn.statically.io/gh/142vip/cdn_service@main/apps/media/svg/gitee.svg" alt="Gitee" title="Gitee"
+        style="margin: 5px;width: 24px;height: 24px;">
+    </a>
+    <a
+      href="https://juejin.im/user/448256476724807"
+      rel="nofollow noreferrer"
+      target="_blank"
+      title="点击跳转掘金主页"
+    >
+      <img src="https://cdn.statically.io/gh/142vip/cdn_service@main/apps/media/svg/juejin.svg" alt="掘金"
+        style="margin: 5px;width: 24px;height: 24px;">
+    </a>
+    <a
+      href="https://space.bilibili.com/350937042"
+      rel="nofollow noreferrer"
+      target="_blank"
+      title="点击跳转B站主页"
+    >
+      <img
+        src="https://cdn.statically.io/gh/142vip/cdn_service@main/apps/media/svg/bilibili.svg"
+        alt="Bilibili"
+        style="margin: 5px;width: 24px;height: 24px;">
+    </a>
+    <a
+      href="https://blog.csdn.net/Mmdapl"
+      rel="nofollow noreferrer"
+      target="_blank"
+      title="点击跳转CSDN博客主页"
+    >
+      <img
+        src="https://cdn.statically.io/gh/142vip/cdn_service@main/apps/media/svg/csdn.svg"
+        title="点击跳转CSDN博客主页" alt="CSDN"
+        style="margin: 5px;width: 24px;height: 24px;"
+      >
+    </a>
+</div>
+<!-- #endregion vip-platforms -->
 </div>
 
-交流/加群/互看朋友圈、**聊天/提问/建议/提需求** 可以在公众号直接**私信**，有时间即会回复，偶尔的延迟和疏漏还请小伙伴们谅解，蟹蟹。
+想交流、加群，或者有**问题、建议、需求**，都可以在公众号直接**私信**，看到后会尽快回复，偶尔回复不及时还请见谅。
 
 <!-- #endregion we-media -->

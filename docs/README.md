@@ -1,36 +1,37 @@
 ---
 home: true
-title: 首页
+title: 408 考研复习笔记与历年真题
+description: 按数据结构、计算机组成原理、操作系统和计算机网络梳理 408 考点。可分章练习，也可按年份作答，分别打印试题和解析。
 permalink: /
 heroAlt: 计算机 408 专业课笔记
 heroText: 计算机408全家桶
-tagline: 涵盖数据结构、操作系统、计算机组成原理、计算机网络
+tagline: 持续学习，读研或工作，做适合自己的选择
 actions:
   - text: 快速开始
     link: /quick-start.html
     type: primary
     icon: 'lucide:zap'
   - text: 历年真题
-    link: /past-exams.html
+    link: /past-exams/2026.html
     type: secondary
     icon: 'lucide:book-open-text'
-  - text: 公众号
+  - text: 公众号文章
     link: https://142vip.cn/extra/wechat
     type: secondary
-    icon: 'lucide:message-circle'
+    icon: '/wechat-mp.svg'
 highlights:
   - features:
       - title: 数据结构
-        icon: 'lucide:binary'
+        icon: 'lucide:list-tree'
         details: 线性表、栈和队列、串、树和二叉树、图论、查找与排序
         link: /ds/
       - title: 操作系统
-        icon: 'lucide:cpu'
+        icon: 'lucide:monitor-cog'
         details: 系统概述、进程管理、内存管理、文件管理、输入输出管理
         link: /os/
       - title: 计算机组成原理
-        icon: 'lucide:monitor-cog'
-        details: 数据表示和运算、存储系统、指令系统、CPU、总线、输入输出系统
+        icon: 'lucide:cpu'
+        details: 数据的表示和运算、存储系统、指令系统、中央处理器、总线、输入输出系统
         link: /ccp/
       - title: 计算机网络
         icon: 'lucide:network'
@@ -38,25 +39,92 @@ highlights:
         link: /cn/
 ---
 
-### 写最前面
+<!-- @include: ../README.md#study-intro -->
 
-`408CSFamily` 我的理解是：408计算机专业课“全家桶”，而 408 相信考研er都知道计算机考研专业课代码；在最新的高校计算机研究生招考中，已经越来越多的学校改考408。可见408所涉及到的专业课举足轻重的地位；不论是在考研或者找工作，我相信408的专业基础必定是难以避免的，所以话不多说、形势复杂，唯一能做的就是不停的学习、巩固基础知识，加油！
+## 复习从哪里开始？
 
-本仓库收录的大部分内容源于我自己的学习输出和相关资料的整理，将会站在上班族的角度进行整理。若有任何疑惑和问题，欢迎在仓库集中 PR 或 ISSUES 提出。
+- **第一次准备 408**：对照[考试大纲](/exam-syllabus.html)圈出没学过的章节，再按[学习路线](/learning-path/site.html)安排复习。
+- **刚学完一章**：学完高速缓存后，对照做 [2018 年第 44 题](/past-exams/2018.html#q44) 和 [2025 年第 43 题](/past-exams/2025.html#q43)。先看映射方式，再划分地址字段。
+- **准备限时模考**：打开 [2026 年真题](/past-exams/2026.html)，打印「试题版」。计时 180 分钟，交卷后再用「解析版」核对。
 
-**阅读之前必看：**
+## 团队介绍
 
-- 大家善用快捷键 Ctrl+F，没有有效访问链接的代表尚未完成
-- 注意学科学习顺序，建议：数据结构 --> 操作系统、计算机组成原理 --> 计算机网络
-- 学习切忌浮于表面，需戒骄戒躁。408考试知识点多、杂，非常容易忘，抓大放小、先易后难、反复多次
+<div class="study-team">
+  <a href="https://github.com/142vip">
+    <img src="https://github.com/142vip.png" alt="" width="64" height="64" loading="lazy" no-view>
+    <strong>142vip</strong>
+    <span>开源组织</span>
+  </a>
+  <div>
+    <a href="https://github.com/mmdapl">
+      <img src="https://github.com/mmdapl.png" alt="" width="64" height="64" loading="lazy" no-view>
+      <strong>储凡</strong>
+    </a>
+    <span>Creator @ <a href="https://github.com/142vip">142vip</a></span>
+  </div>
+</div>
 
-### 在线浏览
+<!-- @include: ../README.md#vip-thanks -->
 
-- 408CS 官网：<https://408.142vip.cn>
+## 贡献
 
-> 主站访问较慢或打不开时，可以使用以下托管地址
+感谢所有参与仓库建设的开发者。
 
-- GitHub：<https://142vip.github.io/408CSFamily>
-- Netlify：<https://408-family.netlify.app>
+<a href="https://github.com/142vip/core-x/graphs/contributors" class="study-contributors">
+  <img src="https://contrib.rocks/image?repo=142vip/core-x" alt="感谢向 core-x 提交 PR 的所有开发者" loading="lazy" no-view>
+</a>
 
-<!-- @include: ../README.md#we-media -->
+## 开源趋势
+
+<StarHistory />
+
+<VipGithubPins />
+
+<script setup>
+import { useDarkMode } from '@vuepress/helper/client'
+import { computed, h, onMounted, ref } from 'vue'
+
+// 外部头像可能在水合前已加载失败。团队卡保留姓名，其他链接改用图片说明。
+onMounted(() => {
+  for (const img of document.querySelectorAll('.study-team img, .study-contributors img, .study-supporters img')) {
+    const fallback = () => img.replaceWith(img.alt)
+    if (img.complete && !img.naturalWidth)
+      fallback()
+    else if (!img.complete)
+      img.addEventListener('error', fallback, { once: true })
+  }
+})
+
+// 图表是外部 SVG，站点手动切换外观时也要同步文字和坐标轴的颜色。
+const dark = useDarkMode()
+const historyUrl = computed(() => {
+  const params = new URLSearchParams({
+    repos: '142vip/core-x,142vip/408csfamily,142vip/javascriptcollection',
+    type: 'Date',
+  })
+  if (dark.value)
+    params.set('theme', 'dark')
+  return `https://api.star-history.com/svg?${params}`
+})
+const failed = ref('')
+const StarHistory = () => h('a', { href: historyUrl.value, class: 'study-history' },
+  failed.value === historyUrl.value
+    ? '在 Star History 查看星标趋势'
+    : h('img', {
+        key: historyUrl.value,
+        src: historyUrl.value,
+        alt: 'GitHub 仓库星标数随时间的变化',
+        loading: 'lazy',
+        onError: (event) => {
+          failed.value = event.target.src
+        },
+      }))
+</script>
+
+## 联系作者
+
+发现题解有误？请附上年份、题号和你的推导，方便核对。
+
+<VipContact />
+
+<!-- @include: ../README.md#vip-platforms -->

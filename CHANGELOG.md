@@ -4,6 +4,63 @@ All notable changes to this project will be documented in this file. See [Conven
 
 <!-- #region recent-alpha -->
 
+## v0.0.1-alpha.23 (2027-01-01)
+
+### ✨ Features
+
+- **site**:
+  - 升级 VuePress 至 alpha.37，统一导航、答题交互与试卷打印 &nbsp;-&nbsp; by **chufan** [<samp>(7847b)</samp>](https://github.com/mmdapl/408CSFamily/commit/7847b8d)
+
+### 🐛 Bug Fixes
+
+- **ds**:
+  - 修正基数排序计数数组类型并统一排序和栈队列示例输出 &nbsp;-&nbsp; by **chufan** [<samp>(15769)</samp>](https://github.com/mmdapl/408CSFamily/commit/15769ee)
+
+### 💅 Refactors
+
+- **ds**:
+  - 统一图、线性表和查找示例的终端输出 &nbsp;-&nbsp; by **chufan** [<samp>(f636e)</samp>](https://github.com/mmdapl/408CSFamily/commit/f636e97)
+  - 统一串匹配和树结构示例的终端输出 &nbsp;-&nbsp; by **chufan** [<samp>(b44db)</samp>](https://github.com/mmdapl/408CSFamily/commit/b44dbd9)
+
+### 📖 Documentation
+
+- **ccp**:
+  - 校订计算机引论、数据的表示和运算笔记与真题练习 &nbsp;-&nbsp; by **chufan** [<samp>(98ea6)</samp>](https://github.com/mmdapl/408CSFamily/commit/98ea627)
+  - 校订存储系统笔记与真题练习 &nbsp;-&nbsp; by **chufan** [<samp>(39f33)</samp>](https://github.com/mmdapl/408CSFamily/commit/39f3339)
+  - 校订总线笔记与真题练习 &nbsp;-&nbsp; by **chufan** [<samp>(c4fbd)</samp>](https://github.com/mmdapl/408CSFamily/commit/c4fbd30)
+  - 校订中央处理器、指令系统笔记与真题练习 &nbsp;-&nbsp; by **chufan** [<samp>(bc109)</samp>](https://github.com/mmdapl/408CSFamily/commit/bc10951)
+  - 校订输入输出系统笔记与真题练习 &nbsp;-&nbsp; by **chufan** [<samp>(7c011)</samp>](https://github.com/mmdapl/408CSFamily/commit/7c01191)
+  - 同步学科目录及考点入口 &nbsp;-&nbsp; by **chufan** [<samp>(fa22d)</samp>](https://github.com/mmdapl/408CSFamily/commit/fa22d08)
+- **cn**:
+  - 校订体系结构、物理层笔记与真题练习 &nbsp;-&nbsp; by **chufan** [<samp>(60786)</samp>](https://github.com/mmdapl/408CSFamily/commit/607864c)
+  - 校订数据链路层笔记与真题练习 &nbsp;-&nbsp; by **chufan** [<samp>(49c4a)</samp>](https://github.com/mmdapl/408CSFamily/commit/49c4a86)
+  - 校订网络层笔记与真题练习 &nbsp;-&nbsp; by **chufan** [<samp>(cdcbc)</samp>](https://github.com/mmdapl/408CSFamily/commit/cdcbc08)
+  - 校订传输层、应用层笔记与真题练习 &nbsp;-&nbsp; by **chufan** [<samp>(dccc5)</samp>](https://github.com/mmdapl/408CSFamily/commit/dccc5a1)
+  - 同步学科目录及考点入口 &nbsp;-&nbsp; by **chufan** [<samp>(e5666)</samp>](https://github.com/mmdapl/408CSFamily/commit/e5666fd)
+- **ds**:
+  - 校订基础入门、串、线性表笔记与真题练习 &nbsp;-&nbsp; by **chufan** [<samp>(24e31)</samp>](https://github.com/mmdapl/408CSFamily/commit/24e3119)
+  - 补充数组和矩阵下标推导，校订栈与队列练习 &nbsp;-&nbsp; by **chufan** [<samp>(63b0e)</samp>](https://github.com/mmdapl/408CSFamily/commit/63b0eee)
+  - 校订树和二叉树、图论笔记与真题练习 &nbsp;-&nbsp; by **chufan** [<samp>(eddb4)</samp>](https://github.com/mmdapl/408CSFamily/commit/eddb45b)
+  - 校订排序笔记与真题练习 &nbsp;-&nbsp; by **chufan** [<samp>(52376)</samp>](https://github.com/mmdapl/408CSFamily/commit/5237645)
+  - 校订查找笔记与真题练习 &nbsp;-&nbsp; by **chufan** [<samp>(b1838)</samp>](https://github.com/mmdapl/408CSFamily/commit/b1838ba)
+  - 同步学科目录及考点入口 &nbsp;-&nbsp; by **chufan** [<samp>(be279)</samp>](https://github.com/mmdapl/408CSFamily/commit/be27960)
+- **os**:
+  - 校订系统概述、进程管理笔记与真题练习 &nbsp;-&nbsp; by **chufan** [<samp>(a0ad0)</samp>](https://github.com/mmdapl/408CSFamily/commit/a0ad0f4)
+  - 校订内存管理、文件管理、输入、输出管理笔记与真题练习 &nbsp;-&nbsp; by **chufan** [<samp>(fe1a9)</samp>](https://github.com/mmdapl/408CSFamily/commit/fe1a956)
+  - 同步学科目录及考点入口 &nbsp;-&nbsp; by **chufan** [<samp>(aab30)</samp>](https://github.com/mmdapl/408CSFamily/commit/aab3043)
+- **past-exams**:
+  - 整理 2009 至 2011 年试卷题文、配图与解题步骤 &nbsp;-&nbsp; by **chufan** [<samp>(82b66)</samp>](https://github.com/mmdapl/408CSFamily/commit/82b66e6)
+  - 整理 2012 至 2014 年试卷题文、配图与解题步骤 &nbsp;-&nbsp; by **chufan** [<samp>(2e354)</samp>](https://github.com/mmdapl/408CSFamily/commit/2e35452)
+  - 整理 2015 年试卷题文、配图与解题步骤 &nbsp;-&nbsp; by **chufan** [<samp>(6450a)</samp>](https://github.com/mmdapl/408CSFamily/commit/6450a19)
+  - 整理 2016 至 2017 年试卷题文、配图与解题步骤 &nbsp;-&nbsp; by **chufan** [<samp>(b9f61)</samp>](https://github.com/mmdapl/408CSFamily/commit/b9f61f2)
+  - 整理 2018 至 2020 年试卷题文、配图与解题步骤 &nbsp;-&nbsp; by **chufan** [<samp>(e1566)</samp>](https://github.com/mmdapl/408CSFamily/commit/e1566ca)
+  - 整理 2021 至 2023 年试卷题文、配图与解题步骤 &nbsp;-&nbsp; by **chufan** [<samp>(0c57b)</samp>](https://github.com/mmdapl/408CSFamily/commit/0c57b72)
+  - 整理 2024 至 2026 年试卷题文、配图与解题步骤 &nbsp;-&nbsp; by **chufan** [<samp>(53a98)</samp>](https://github.com/mmdapl/408CSFamily/commit/53a98db)
+- **study**:
+  - 统一三版学习路线与交互导图，首页直达 2026 年真题 &nbsp;-&nbsp; by **chufan** [<samp>(c40b0)</samp>](https://github.com/mmdapl/408CSFamily/commit/c40b006)
+
+**Release New Version v0.0.1-alpha.23 [👉 View Changes On GitHub](https://github.com/mmdapl/408CSFamily/compare/v0.0.1-alpha.22...v0.0.1-alpha.23)**
+
 ## v0.0.1-alpha.22 (2026-12-27)
 
 ### ✨ Features

@@ -1,7 +1,7 @@
 {
   "name": "408CSFamily",
   "type": "module",
-  "version": "0.0.1-alpha.22",
+  "version": "0.0.1-alpha.23",
   "packageManager": "pnpm@9.15.0",
   "description": "计算机考研 408 复习笔记，按数据结构、计算机组成原理、操作系统、计算机网络整理考点与历年真题解析。",
   "authorInfo": {

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="181" viewBox="0 0 480 181" role="img" aria-labelledby="title">
+  <title id="title">UDP 首部每行 32 位</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="181" style="fill:var(--paper);stroke:none"/>
+  <text x="28" y="25" font-size="18" class="">0</text>
+  <text x="229" y="25" font-size="18" class="">15</text>
+  <text x="257" y="25" font-size="18" class="">16</text>
+  <text x="449" y="25" font-size="18" class="">31</text>
+  <rect x="22" y="37" width="218" height="40" class="plain"/>
+  <text x="131" y="63" font-size="18" class="">源端口</text>
+  <rect x="240" y="37" width="218" height="40" class="plain"/>
+  <text x="349" y="63" font-size="18" class="">目的端口</text>
+  <rect x="22" y="77" width="218" height="40" class="selected"/>
+  <text x="131" y="103" font-size="18" class="ink">长度 = 28</text>
+  <rect x="240" y="77" width="218" height="40" class="plain"/>
+  <text x="349" y="103" font-size="18" class="">校验和</text>
+  <rect x="22" y="117" width="436" height="43" class="plain"/>
+  <text x="240" y="144.5" font-size="18" class="">数据（20 B）</text>
+</svg>

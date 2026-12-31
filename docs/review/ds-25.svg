@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="188" viewBox="0 0 480 188" role="img" aria-labelledby="title">
+  <title id="title">三阶 B 树的根分裂</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="188" style="fill:var(--paper);stroke:none"/>
+  <rect x="25" y="71" width="55" height="36" class="plain"/>
+  <text x="52.5" y="95" font-size="18" class="">10</text>
+  <rect x="80" y="71" width="55" height="36" class="selected"/>
+  <text x="107.5" y="95" font-size="18" class="ink">20</text>
+  <rect x="135" y="71" width="55" height="36" class="plain"/>
+  <text x="162.5" y="95" font-size="18" class="">30</text>
+  <path d="M204 89H266" class="hi" marker-end="url(#a)"/>
+  <path d="M349 54L288 125M371 54L432 125" class="" />
+  <rect x="325" y="19" width="70" height="37" class="selected"/>
+  <text x="360" y="43.5" font-size="18" class="ink">20</text>
+  <rect x="253" y="125" width="70" height="37" class="plain"/>
+  <text x="288" y="149.5" font-size="18" class="">10</text>
+  <rect x="397" y="125" width="70" height="37" class="plain"/>
+  <text x="432" y="149.5" font-size="18" class="">30</text>
+  <text x="107" y="145" font-size="16" class="">插入后暂时溢出</text>
+</svg>

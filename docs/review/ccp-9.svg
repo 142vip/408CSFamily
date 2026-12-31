@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="174" viewBox="0 0 480 174" role="img" aria-labelledby="title">
+  <title id="title">四体低位交叉编址</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="174" style="fill:var(--paper);stroke:none"/>
+  <text x="112" y="26" font-size="17" class="">模块 0</text>
+  <text x="209" y="26" font-size="17" class="">模块 1</text>
+  <text x="306" y="26" font-size="17" class="">模块 2</text>
+  <text x="403" y="26" font-size="17" class="">模块 3</text>
+  <text x="40" y="63" font-size="18" class="">0</text>
+  <rect x="64" y="37" width="97" height="40" class="plain"/>
+  <text x="112.5" y="63" font-size="18" class="">0</text>
+  <rect x="161" y="37" width="97" height="40" class="plain"/>
+  <text x="209.5" y="63" font-size="18" class="">1</text>
+  <rect x="258" y="37" width="97" height="40" class="plain"/>
+  <text x="306.5" y="63" font-size="18" class="">2</text>
+  <rect x="355" y="37" width="97" height="40" class="plain"/>
+  <text x="403.5" y="63" font-size="18" class="">3</text>
+  <text x="40" y="103" font-size="18" class="">1</text>
+  <rect x="64" y="77" width="97" height="40" class="plain"/>
+  <text x="112.5" y="103" font-size="18" class="">4</text>
+  <rect x="161" y="77" width="97" height="40" class="selected"/>
+  <text x="209.5" y="103" font-size="18" class="ink">5</text>
+  <rect x="258" y="77" width="97" height="40" class="plain"/>
+  <text x="306.5" y="103" font-size="18" class="">6</text>
+  <rect x="355" y="77" width="97" height="40" class="plain"/>
+  <text x="403.5" y="103" font-size="18" class="">7</text>
+  <text x="40" y="143" font-size="18" class="">2</text>
+  <rect x="64" y="117" width="97" height="40" class="plain"/>
+  <text x="112.5" y="143" font-size="18" class="">8</text>
+  <rect x="161" y="117" width="97" height="40" class="plain"/>
+  <text x="209.5" y="143" font-size="18" class="">9</text>
+  <rect x="258" y="117" width="97" height="40" class="plain"/>
+  <text x="306.5" y="143" font-size="18" class="">10</text>
+  <rect x="355" y="117" width="97" height="40" class="plain"/>
+  <text x="403.5" y="143" font-size="18" class="">11</text>
+</svg>

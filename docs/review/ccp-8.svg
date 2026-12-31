@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="222" viewBox="0 0 480 222" role="img" aria-labelledby="title">
+  <title id="title">四片 4K × 4 位芯片组成 8K × 8 位存储器</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="222" style="fill:var(--paper);stroke:none"/>
+  <text x="247" y="28" font-size="18" class="">D₇～D₄</text>
+  <text x="390" y="28" font-size="18" class="">D₃～D₀</text>
+  <rect x="39" y="75" width="86" height="91" class="plain"/>
+  <text x="82" y="126.5" font-size="18" class="">译码器</text>
+  <text x="80" y="52" font-size="18" class="">A₁₂</text>
+  <path d="M81 55V73" class="hi" marker-end="url(#a)"/>
+  <path d="M125 92H148V72H176" class="hi" marker-end="url(#a)"/>
+  <path d="M125 146H148V165H176" class="hi" marker-end="url(#a)"/>
+  <text x="142" y="57" font-size="18" class="">0</text>
+  <text x="141" y="187" font-size="18" class="">1</text>
+  <rect x="179" y="47" width="139" height="50" class="selected"/>
+  <text x="248.5" y="78" font-size="18" class="ink">4K × 4</text>
+  <rect x="318" y="47" width="139" height="50" class="selected"/>
+  <text x="387.5" y="78" font-size="18" class="ink">4K × 4</text>
+  <rect x="179" y="140" width="139" height="50" class="plain"/>
+  <text x="248.5" y="171" font-size="18" class="">4K × 4</text>
+  <rect x="318" y="140" width="139" height="50" class="plain"/>
+  <text x="387.5" y="171" font-size="18" class="">4K × 4</text>
+  <text x="318" y="124" font-size="16" class="ink">0000H～0FFFH</text>
+  <text x="318" y="213" font-size="16" class="">1000H～1FFFH</text>
+</svg>

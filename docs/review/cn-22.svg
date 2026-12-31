@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="180" viewBox="0 0 480 180" role="img" aria-labelledby="title">
+  <title id="title">四种码元对应八个比特</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="180" style="fill:var(--paper);stroke:none"/>
+  <rect x="24" y="34" width="108" height="36" class="plain"/>
+  <text x="78" y="58" font-size="18" class="">00</text>
+  <rect x="132" y="34" width="108" height="36" class="plain"/>
+  <text x="186" y="58" font-size="18" class="">01</text>
+  <rect x="240" y="34" width="108" height="36" class="selected"/>
+  <text x="294" y="58" font-size="18" class="ink">10</text>
+  <rect x="348" y="34" width="108" height="36" class="plain"/>
+  <text x="402" y="58" font-size="18" class="">11</text>
+  <rect x="24" y="83" width="54" height="35" class="plain"/>
+  <text x="51" y="106.5" font-size="18" class="">0</text>
+  <rect x="78" y="83" width="54" height="35" class="plain"/>
+  <text x="105" y="106.5" font-size="18" class="">0</text>
+  <rect x="132" y="83" width="54" height="35" class="plain"/>
+  <text x="159" y="106.5" font-size="18" class="">0</text>
+  <rect x="186" y="83" width="54" height="35" class="plain"/>
+  <text x="213" y="106.5" font-size="18" class="">1</text>
+  <rect x="240" y="83" width="54" height="35" class="selected"/>
+  <text x="267" y="106.5" font-size="18" class="ink">1</text>
+  <rect x="294" y="83" width="54" height="35" class="selected"/>
+  <text x="321" y="106.5" font-size="18" class="ink">0</text>
+  <rect x="348" y="83" width="54" height="35" class="plain"/>
+  <text x="375" y="106.5" font-size="18" class="">1</text>
+  <rect x="402" y="83" width="54" height="35" class="plain"/>
+  <text x="429" y="106.5" font-size="18" class="">1</text>
+  <text x="240" y="153" font-size="18" class="">4 个码元，8 bit</text>
+</svg>

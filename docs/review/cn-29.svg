@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="144" viewBox="0 0 480 144" role="img" aria-labelledby="title">
+  <title id="title">把一个 /24 网络等分为四个 /26 子网</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="144" style="fill:var(--paper);stroke:none"/>
+  <rect x="24" y="44" width="108" height="36" class="plain"/>
+  <text x="78" y="68" font-size="18" class="">00</text>
+  <rect x="132" y="44" width="108" height="36" class="selected"/>
+  <text x="186" y="68" font-size="18" class="ink">01</text>
+  <rect x="240" y="44" width="108" height="36" class="plain"/>
+  <text x="294" y="68" font-size="18" class="">10</text>
+  <rect x="348" y="44" width="108" height="36" class="plain"/>
+  <text x="402" y="68" font-size="18" class="">11</text>
+  <text x="24" y="32" font-size="16" class="">0</text>
+  <text x="132" y="32" font-size="16" class="">64</text>
+  <text x="240" y="32" font-size="16" class="">128</text>
+  <text x="348" y="32" font-size="16" class="">192</text>
+  <text x="456" y="32" font-size="16" class="">255</text>
+  <path d="M132 88V101H240V88" class="" />
+  <text x="186" y="126" font-size="18" class="ink">主机号 6 位</text>
+</svg>

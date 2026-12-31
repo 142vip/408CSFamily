@@ -1,347 +1,51 @@
-/*  此处自定义样式，对主题进行覆盖 */
-
-// 全站主题色
-:root {
-  // brand colors（与 config.scss 主题色 #6184e8 保持一致）
-  --c-brand: #6184e8;
-  --c-brand-light: #84a0f0;
-
-  // background colors
-  --c-bg: #ffffff;
-  --c-bg-light: #f3f4f5;
-  --c-bg-lighter: #eeeeee;
-  --c-bg-navbar: var(--c-bg);
-  --c-bg-sidebar: var(--c-bg);
-  --c-bg-arrow: #cccccc;
-
-  // text colors
-  --c-text: #2c3e50;
-  --c-text-accent: var(--c-brand);
-  --c-text-light: #3a5169;
-  --c-text-lighter: #4e6e8e;
-  --c-text-lightest: #6a8bad;
-  --c-text-quote: #999999;
-
-  // border colors
-  --c-border: #eaecef;
-  --c-border-dark: #dfe2e5;
-
-  // custom container colors
-  --c-tip: #42b983;
-  --c-tip-bg: var(--c-bg-light);
-  --c-tip-title: var(--c-text);
-  --c-tip-text: var(--c-text);
-  --c-tip-text-accent: var(--c-text-accent);
-  --c-warning: #e7c000;
-  --c-warning-bg: #fffae3;
-  --c-warning-title: #ad9000;
-  --c-warning-text: #746000;
-  --c-warning-text-accent: var(--c-text);
-  --c-danger: #cc0000;
-  --c-danger-bg: #ffe0e0;
-  --c-danger-title: #990000;
-  --c-danger-text: #660000;
-  --c-danger-text-accent: var(--c-text);
-  --c-details-bg: #eeeeee;
-
-  // badge component colors
-  --c-badge-tip: var(--c-tip);
-  --c-badge-warning: var(--c-warning);
-  --c-badge-danger: var(--c-danger);
-
-  // transition vars
-  --t-color: 0.3s ease;
-  --t-transform: 0.3s ease;
-
-  // code blocks vars
-  --code-bg-color: #282c34;
-  --code-hl-bg-color: rgba(0, 0, 0, 0.66);
-  --code-ln-color: #9e9e9e;
-  --code-ln-wrapper-width: 3.5rem;
-
-  // font vars
-  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans',
-    'Droid Sans', 'Helvetica Neue', sans-serif;
-  --font-family-code: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
-
-  // layout vars
-  --navbar-height: 3.6rem;
-  --navbar-padding-v: 0.7rem;
-  --navbar-padding-h: 1.5rem;
-  --sidebar-width: 20rem;
-  --sidebar-width-mobile: calc(var(--sidebar-width) * 0.82);
-  --content-width: 740px;
-  --homepage-width: 960px;
-}
-
-// 首页标题渐变：Hope 默认把主题色色相 +60°，蓝紫会偏向粉紫，这里改为同色系蓝紫渐变
-.vp-hero-title {
-  background-image: linear-gradient(120deg, #1f2a7a, #3d55c7 45%, #6184e8 100%);
-}
-
-[data-theme="dark"] .vp-hero-title {
-  background-image: linear-gradient(120deg, #a9bcff, #84a0f0 50%, #6184e8 100%);
-}
-
-// 蓝紫主题下主按钮改用深色文字，避免白字对比度不足
-.vp-hero-action.primary,
-.vp-page.not-found .action-button {
-  color: #0b1324;
-}
-
-// 首页主按钮：图标与文字垂直居中
-.vp-hero-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  .vp-icon {
-    flex-shrink: 0;
-    margin-inline-end: 0.35em;
+// 站点只处理题图、答题和打印。首页、表格与明暗配色沿用 @142vip/vuepress。
+// 平板上已有紧凑菜单，保留 Logo 旁的站名。
+@media (min-width: 720px) and (max-width: 1119px) {
+  #navbar .vp-site-name {
+    display: inline-block !important;
+    font-size: 0.9375rem;
+    white-space: nowrap;
   }
 }
 
-// 首页功能卡片：图标与标题垂直居中、大小统一
-.vp-feature-title {
-  display: flex;
-  align-items: center;
+// 外部 SVG 通过嵌入元素的配色方案跟随站内切换，而非只看系统偏好。
+html[data-theme="dark"] [vp-content] img { color-scheme: dark; }
+html[data-theme="light"] [vp-content] img { color-scheme: light; }
 
-  .vp-icon {
-    flex-shrink: 0;
-    width: 1.2em;
-    height: 1.2em;
-    margin-inline-end: 0.4em;
-    font-size: 1em;
-    object-fit: contain;
-  }
+// 试卷与章节练习共用正文字体。只调整独立题图，行内公式与代码保留各自字体。
+[vp-content] p:has(> .mcq-option) {
+  margin-block: 0.75rem;
+  text-align: start;
 }
 
-// 去掉首页功能卡片 hover 时的 ➜ 箭头（Hope 默认样式 .vp-feature-item.link:hover::before，暂无配置项）
-.vp-feature-item.link:hover::before {
-  display: none;
+html .vp-page [vp-content] img:only-child {
+  max-width: 100%;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: contain;
 }
 
-// 导航栏下拉菜单：图标与文字垂直居中
-.vp-dropdown-title,
-.vp-dropdown .auto-link {
-  display: inline-flex;
-  align-items: center;
-
-  .vp-icon {
-    flex-shrink: 0;
-    margin-inline-end: 0.35em;
-    object-fit: contain;
-  }
-}
-
-// plugin-docsearch
-.DocSearch {
-  --docsearch-primary-color: var(--c-brand);
-  --docsearch-text-color: var(--c-text);
-  --docsearch-highlight-color: var(--c-brand);
-  --docsearch-muted-color: var(--c-text-quote);
-  --docsearch-container-background: rgba(9, 10, 17, 0.8);
-  --docsearch-modal-background: var(--c-bg-light);
-  --docsearch-searchbox-background: var(--c-bg-lighter);
-  --docsearch-searchbox-focus-background: var(--c-bg);
-  --docsearch-searchbox-shadow: inset 0 0 0 2px var(--c-brand);
-  --docsearch-hit-color: var(--c-text-light);
-  --docsearch-hit-active-color: var(--c-bg);
-  --docsearch-hit-background: var(--c-bg);
-  --docsearch-hit-shadow: 0 1px 3px 0 var(--c-border-dark);
-  --docsearch-footer-background: var(--c-bg);
-}
-
-// plugin-external-link-icon
-.external-link-icon {
-  --external-link-icon-color: var(--c-text-quote);
-}
-
-// plugin-medium-zoom
-.medium-zoom-overlay {
-  --medium-zoom-bg-color: var(--c-bg);
-}
-
-// plugin-pwa-popup
-.pwa-popup {
-  --pwa-popup-text-color: var(--c-text);
-  --pwa-popup-bg-color: var(--c-bg);
-  --pwa-popup-border-color: var(--c-brand);
-  --pwa-popup-shadow: 0 4px 16px var(--c-brand);
-  --pwa-popup-btn-text-color: var(--c-bg);
-  --pwa-popup-btn-bg-color: var(--c-brand);
-  --pwa-popup-btn-hover-bg-color: var(--c-brand-light);
-}
-
-// plugin-search
-.search-box {
-  --search-bg-color: var(--c-bg);
-  --search-accent-color: var(--c-brand);
-  --search-text-color: var(--c-text);
-  --search-border-color: var(--c-border);
-
-  --search-item-text-color: var(--c-text-lighter);
-  --search-item-focus-bg-color: var(--c-bg-light);
-}
-
-// 首页标题、按钮在窄屏下的排版
-@media (max-width: 480px) {
-  .vp-hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.6rem;
-
-    .vp-hero-action {
-      margin: 0;
-      font-size: 0.95rem;
-    }
-  }
-}
-
-// 页脚：备案、版权、协议与部署入口
-.vp-footer-wrapper {
-  gap: 0.25rem 1rem;
-}
-
-.site-footer-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-  line-height: 1.7;
-
-  a {
-    color: inherit;
-    text-decoration: none;
-    transition: color var(--vp-t-color, 0.3s ease);
-
-    &:hover {
-      color: var(--vp-c-accent);
-    }
-  }
-}
-
-.site-footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem 0.5rem;
-}
-
-.site-footer-divider {
-  color: var(--vp-c-text-subtle);
-  opacity: 0.6;
-}
-
-.site-footer-copyright {
-  margin: 0;
-  color: var(--vp-c-text-mute);
-}
-
-.site-footer-license {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem 0.5rem;
-  line-height: 1.7;
-
-  a {
-    color: inherit;
-    text-decoration: none;
-    transition: color var(--vp-t-color, 0.3s ease);
-
-    &:hover {
-      color: var(--vp-c-accent);
-    }
-  }
-}
-
-.site-deploy-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 0.6rem;
-}
-
-.site-deploy-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.25rem 0.65rem;
-  border: 1px solid var(--vp-c-border);
-  border-radius: 999px;
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-mute);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.5;
-  text-decoration: none;
-  transition:
-    color var(--vp-t-color, 0.3s ease),
-    border-color var(--vp-t-color, 0.3s ease),
-    background-color var(--vp-t-color, 0.3s ease),
-    transform var(--vp-t-transform, 0.3s ease);
-
-  svg {
-    flex-shrink: 0;
-    width: 14px;
-    height: 14px;
-  }
-
-  &:hover {
-    border-color: var(--vp-c-accent);
-    background: var(--vp-c-bg);
-    color: var(--vp-c-accent);
-    transform: translateY(-1px);
-  }
-
-  &:active {
-    transform: scale(0.96);
-  }
-}
-
-@media (max-width: 768px) {
-  .vp-footer-wrapper {
-    padding-block: 0.75rem;
-    padding-inline: 1rem;
-  }
-
-  .vp-footer,
-  .vp-copyright {
-    margin: 0.25rem 0;
-    font-size: 13px;
-  }
-
-  .site-deploy-link {
-    padding: 0.3rem 0.7rem;
-  }
-}
-
-// 选择题「查看答案」折叠块：主题色左边线 + 主题色摘要
-.hint-container.details {
-  border-inline-start: 3px solid var(--vp-c-accent);
-  border-radius: 6px;
-
-  > summary {
-    color: var(--vp-c-accent);
-    font-weight: 600;
-  }
+// 题图与数据表在整卷和章节练习中使用相同的对齐方式。
+html .vp-page [vp-content] :is(th, td) {
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
 }
 
 // 选择题选项：点击作答，展开答案后对比正误
 .mcq-option {
   position: relative;
   display: block;
-  margin: 0.4rem 0;
-  padding: 0.45rem 0.75rem 0.45rem 2.5rem;
-  border: 1px solid var(--vp-c-border);
-  border-radius: 6px;
-  background-color: var(--vp-c-bg-soft);
-  line-height: 1.7;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  margin-block: 0.125rem;
+  padding: 0.4rem 0.75rem 0.4rem 2.375rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  font: inherit;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition:
     border-color 0.2s ease,
@@ -349,23 +53,20 @@
 
   .mcq-key {
     position: absolute;
-    top: 0.5rem;
+    top: 0.4rem;
     left: 0.65rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 1.4rem;
-    height: 1.4rem;
-    border-radius: 50%;
-    background-color: var(--vp-c-border);
-    color: var(--vp-c-text-strong);
-    font-size: 0.8rem;
-    font-weight: 600;
-    line-height: 1;
+    width: 1.35em;
+    border-radius: 0.3rem;
+    color: var(--vp-c-text-mute);
+    font-weight: 500;
+    line-height: inherit;
   }
 
   &:hover {
-    border-color: var(--vp-c-accent);
+    background-color: var(--vp-c-bg-alt);
   }
 
   &:focus-visible {
@@ -376,11 +77,11 @@
   // 已选中的选项
   &.is-selected {
     border-color: var(--vp-c-accent);
-    background-color: var(--vp-c-brand-soft);
+    background-color: var(--vp-c-accent-soft);
 
     .mcq-key {
-      background-color: var(--vp-c-accent);
-      color: #fff;
+      background-color: var(--vp-c-accent-bg);
+      color: var(--vp-c-accent-text);
     }
   }
 
@@ -391,7 +92,7 @@
 
     .mcq-key {
       background-color: var(--vp-c-green-text);
-      color: #fff;
+      color: var(--vp-c-bg);
     }
   }
 
@@ -402,9 +103,52 @@
 
     .mcq-key {
       background-color: var(--vp-c-red-text);
-      color: #fff;
+      color: var(--vp-c-bg);
     }
   }
+}
+
+// 首页两列共用头像尺寸；窄屏允许署名换行，不缩小文字。
+.study-team {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  text-align: center;
+
+  > * {
+    padding-block: 1.25rem;
+    border-radius: 0.75rem;
+    background: var(--vp-c-bg-alt);
+  }
+
+  img {
+    display: block;
+    margin: 0 auto 0.625rem;
+    border-radius: 50%;
+  }
+
+  strong {
+    color: var(--vp-c-text-strong);
+    font-size: 1.125rem;
+  }
+
+  span {
+    display: block;
+    color: var(--vp-c-text-mute);
+    font-size: 0.875rem;
+  }
+}
+
+.study-contributors img,
+.study-history img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.study-history img {
+  width: min(100%, 680px);
+  margin: 1rem auto 1.5rem;
 }
 
 // 作答结果提示条
@@ -429,65 +173,33 @@
     color: var(--vp-c-red-text);
   }
 
-  // 未作答时的提示：不显示正误，只提醒先选择选项
+  // 未作答只是操作提示，降低色彩和字重，与判题结果区分。
   &.is-hint {
-    border-inline-start-color: var(--vp-c-warning-text, #ad9000);
-    background-color: var(--vp-c-warning-soft, rgba(231, 192, 0, 0.14));
-    color: var(--vp-c-warning-text, #8a6d00);
+    border-inline-start: 2px solid color-mix(in srgb, var(--vp-c-accent) 45%, transparent);
+    background-color: color-mix(in srgb, var(--vp-c-accent) 7%, transparent);
+    color: color-mix(in srgb, var(--vp-c-accent) 55%, var(--vp-c-text));
+    font-weight: 500;
   }
 }
 
-// Mermaid 流程图：居中、窄屏横向滚动
-.mermaid-wrapper,
-.mermaid-container {
-  overflow-x: auto;
-  text-align: center;
-}
-
-// 文档表格：圆角边框、主题色表头、斑马纹和悬停高亮，窄屏横向滚动
-.vp-doc table {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  overflow-x: auto;
-  border-collapse: separate;
-  border-spacing: 0;
-  border: 1px solid var(--vp-c-border);
-  border-radius: 8px;
-  margin: 1rem 0;
-  font-size: 0.92rem;
-
-  th,
-  td {
-    border: none;
-    border-bottom: 1px solid var(--vp-c-border);
-    padding: 0.55rem 0.85rem;
-    line-height: 1.6;
-    vertical-align: top;
+// 直达题号时避开固定导航，打印不加标记。
+@media screen {
+  .exam-paper [data-question] {
+    position: relative;
   }
 
-  thead th {
-    background: var(--vp-c-brand-soft);
-    color: var(--vp-c-text-strong);
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
-  tbody tr:last-child td {
-    border-bottom: none;
-  }
-
-  tbody tr:nth-child(2n) td {
-    background: var(--vp-c-bg-soft);
-  }
-
-  tbody tr:hover td {
-    background: var(--vp-c-brand-soft);
-    transition: background-color 0.2s ease;
+  .exam-anchor {
+    position: absolute;
+    top: calc(-1 * var(--navbar-height, 4rem) - 1.5rem);
+    pointer-events: none;
   }
 }
 
 // 历年真题打印工具栏（试题版 / 真题解析版）
+.exam-print-header {
+  display: none;
+}
+
 .exam-print-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -498,7 +210,7 @@
   padding: 0.85rem 1rem;
   border: 1px solid var(--vp-c-border);
   border-radius: 8px;
-  background: var(--vp-c-bg-soft);
+  background: var(--vp-c-bg-alt);
 }
 
 .exam-print-toolbar-info {
@@ -528,10 +240,10 @@
 
 .exam-print-button {
   padding: 0.4rem 0.85rem;
-  border: 1px solid var(--vp-c-accent);
+  border: 1px solid color-mix(in srgb, var(--vip-link) 55%, var(--vp-c-border));
   border-radius: 6px;
   background: var(--vp-c-bg);
-  color: var(--vp-c-accent);
+  color: var(--vip-link);
   font-size: 0.88rem;
   font-weight: 600;
   line-height: 1.5;
@@ -542,19 +254,13 @@
     background-color 0.2s ease;
 
   &:hover {
-    background: var(--vp-c-accent);
-    color: #0b1324;
+    background: var(--vp-c-accent-soft);
   }
 
   &:focus-visible {
     outline: 2px solid var(--vp-c-accent);
     outline-offset: 2px;
   }
-}
-
-// 真题页隐藏主题自带打印按钮，由顶部打印工具栏统一提供双版本打印
-.theme-container.exam-paper .vp-toc-header .print-button {
-  display: none;
 }
 
 @media (max-width: 480px) {
@@ -564,37 +270,119 @@
   }
 
   .exam-print-toolbar-actions {
-    justify-content: flex-start;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .exam-print-button {
+    min-height: 2.75rem;
   }
 }
 
 // 打印样式：隐藏非正文内容，真题页区分「试题版 / 真题解析版」
 @media print {
+  @page {
+    size: A4;
+    margin: 13mm 15mm;
+  }
+
+  // 打印预览可能直接沿用夜间配色，不依赖系统是否开启“打印背景”。
+  html .vp-page {
+    --vp-c-bg: #fff;
+    --vp-c-bg-alt: #fff;
+    --vp-c-bg-elv: #fff;
+    --vp-c-text: #161616;
+    --vp-c-text-strong: #000;
+    --vp-c-text-mute: #333;
+    --vp-c-divider: #ccc;
+    color-scheme: light;
+    color: var(--vp-c-text);
+  }
+
   // 全局：页脚、版权、变更记录、打印工具栏不进打印稿
   .vp-footer-wrapper,
+  .vp-page-nav,
+  .vp-page-meta,
+  .vp-breadcrumb,
+  .vip-floating-dock,
+  .vip-mobile-actions,
+  .print-button,
   .vp-copyright,
   .vp-changelog-wrapper,
   #doc-changelog,
+  .exam-anchor,
   .exam-print-toolbar {
     display: none !important;
   }
 
-  // 真题页
-  .theme-container.exam-paper {
-    // 页面附加信息不进入试卷打印稿
-    .page-info,
-    .vp-page-meta {
-      display: none !important;
+  // 屏幕上可横滚的内容，纸上需要换行或缩放。
+  html .vp-page [vp-content] {
+    max-width: none;
+    padding: 0;
+    font-size: 10.5pt;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+
+    pre, pre code, pre code .line {
+      white-space: pre-wrap !important;
+      overflow: visible !important;
+      overflow-wrap: anywhere;
     }
 
-    // 默认按试题版打印：隐藏所有「查看答案」折叠块
-    .hint-container.details {
-      display: none !important;
+    .vip-table-wrapper {
+      overflow: visible;
+      border: 0;
+      box-shadow: none;
     }
 
-    // 选择题选项还原为简洁的「A. 选项」列表，忽略屏幕上的作答状态
+    table {
+      display: table;
+      width: 100%;
+      min-width: 0;
+      overflow: visible;
+      border-collapse: collapse;
+      border-radius: 0;
+      font-size: 9pt;
+    }
+
+    th, td {
+      padding: 1.4mm 1.6mm;
+      // 屏幕表格借外层容器收边，打印时末行也需要完整的单元格边线。
+      border: 0.6pt solid #555 !important;
+      white-space: normal;
+      line-height: 1.35;
+      text-align: center !important;
+    }
+
+    img, .mermaid-content > svg {
+      max-width: 100%;
+      height: auto;
+      max-height: 220mm;
+      border: none;
+      box-shadow: none;
+      color-scheme: light;
+      object-fit: contain;
+    }
+
+    p > img:only-child {
+      display: block;
+      margin-inline: auto;
+    }
+
+    tr, img, .katex-display, p:has(> .mcq-option) {
+      break-inside: avoid;
+    }
+
+    h1, h2, h3, p:has(+ p > .mcq-option) {
+      break-after: avoid;
+    }
+  }
+
+  // 整卷与章节练习都忽略页面上的答题状态。
+  html [vp-content] {
     .mcq-option {
       display: block;
+      min-height: 0;
       margin: 0.15rem 0;
       padding: 0;
       border: none;
@@ -637,46 +425,178 @@
     .mcq-result {
       display: none !important;
     }
-
-    // 表格按普通表格分页打印
-    table {
-      display: table;
-      width: 100%;
-      overflow: visible;
-
-      tr {
-        break-inside: avoid;
-      }
-    }
   }
 
-  // 试题版：确保不露出解析
-  html.exam-print-mode-questions .theme-container.exam-paper {
+  html .theme-container.exam-paper {
+    .vp-page-title,
+    .page-info,
+    .mermaid-actions,
+    #markdown-content > h1:first-child,
     .hint-container.details {
       display: none !important;
     }
-  }
 
-  // 真题解析版：通过 CSS 展示折叠块内的答案与解析，不依赖脚本展开 details
-  html.exam-print-mode-analysis .theme-container.exam-paper {
-    .hint-container.details {
-      display: block !important;
-      border: 1px solid #d0d7de;
-      background: none !important;
-      break-inside: auto;
+    .exam-print-header {
+      display: block;
+      margin-bottom: 4mm;
+      text-align: center;
+      break-after: avoid;
 
-      > summary {
+      strong {
+        display: block;
+        font-size: 16pt;
+        letter-spacing: 0.06em;
+        line-height: 1.5;
+      }
+
+      span {
+        display: block;
+        margin-top: 2mm;
+        font-size: 10pt;
+      }
+    }
+
+    #markdown-content > h2 {
+      margin: 0 0 3mm !important;
+      padding: 0 !important;
+      border: 0;
+      font-size: 12pt;
+    }
+
+    // 第一题跟随本节标题，后续综合题各自从新页开始，留出答题空间。
+    #markdown-content > h2 ~ h2,
+    .exam-written + .exam-written {
+      break-before: page;
+    }
+
+    #markdown-content {
+      font-family: "Songti SC", SimSun, "Noto Serif CJK SC", serif;
+      font-size: 10.5pt;
+      line-height: 1.5;
+
+      p, li {
+        font-size: inherit;
+        line-height: inherit;
+        orphans: 2;
+        widows: 2;
+      }
+
+      p, ul, ol, .vip-table-wrapper, .katex-display, .mermaid-wrapper {
+        margin-block: 1.4mm;
+      }
+
+      .exam-choice, .vip-table-wrapper, .mermaid-wrapper, div[class*="language-"] {
+        break-inside: avoid;
+      }
+
+      .exam-choice {
+        margin-bottom: 3mm;
+      }
+
+      // 同一道题使用相同栏宽，长选项按整行排版。
+      .exam-choice > p:has(> .mcq-option) {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        padding-left: 1.5em;
+        gap: 0.5mm 0;
+      }
+
+      .mcq-option {
+        min-width: 0;
+        max-width: 100%;
+        width: auto;
+        margin: 0;
+        padding-right: 1em;
+        white-space: normal;
+        overflow-wrap: anywhere;
+
+        &[data-columns="2"] { grid-column: span 2; }
+        &[data-columns="1"] { grid-column: 1 / -1; }
+      }
+
+      div[class*="language-"], pre {
+        margin: 1.5mm 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: none !important;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      pre, pre code, pre code .line {
+        font-size: 9pt !important;
+        line-height: 1.25 !important;
+        color: #111 !important;
+      }
+
+      pre code span {
+        color: inherit !important;
+      }
+
+      pre code {
+        display: block;
+        min-width: 0;
+        padding: 0 0 0 1.5em !important;
+      }
+
+      .line-numbers, .vp-copy-code-button, div[class*="language-"]::before {
         display: none !important;
       }
 
-      > :not(summary) {
-        display: block !important;
+      img, .mermaid-content > svg {
+        width: auto;
+        max-width: 100%;
+        max-height: 84mm;
+        object-fit: contain;
       }
 
-      &::details-content {
-        display: block !important;
-        content-visibility: visible !important;
+      th, td {
+        min-width: 0;
+        padding: 1mm;
+        overflow-wrap: anywhere;
       }
+    }
+  }
+
+  // 解析版把空间优先留给题干和图表。超出一页时允许正文自然续排，不裁掉解答。
+  html.exam-print-mode-analysis .theme-container.exam-paper #markdown-content .exam-written {
+    font-size: 10pt;
+    line-height: 1.35;
+
+    p, ul, ol, .vip-table-wrapper, .katex-display, .mermaid-wrapper {
+      margin-block: 0.8mm;
+    }
+
+    img { max-height: 56mm; }
+    details img { max-height: 36mm; }
+
+    .vip-table-wrapper :is(td, th) {
+      padding: 0.55mm 1mm;
+      line-height: 1.2;
+    }
+
+    details {
+      font-size: 9.5pt;
+    }
+
+    pre, pre code, pre code .line {
+      line-height: 1.15 !important;
+    }
+  }
+
+  html.exam-print-mode-analysis .theme-container.exam-paper details.hint-container {
+    display: block !important;
+    background: none !important;
+    border: 0;
+    box-shadow: none;
+    margin: 2mm 0 0;
+    padding: 0;
+    font-size: 10pt;
+    break-inside: auto;
+
+    > summary {
+      display: none !important;
     }
   }
 }

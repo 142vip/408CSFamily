@@ -28,9 +28,9 @@ const MCQ_ANSWER_PATTERN = /\*\*答案[:：]\s*([A-D])\s*\*\*/
 const OPTION_KEYS = ['A', 'B', 'C', 'D'] as const
 
 /** 生成单个选项的 HTML，`data-answer` 在找不到答案时省略 */
-function renderOption(key: string, content: string, answer: string | null): string {
+function renderOption(key: string, content: string, answer: string | null, columns: number): string {
   const answerAttr = answer === null ? '' : ` data-answer="${answer}"`
-  return `<span class="mcq-option" role="button" tabindex="0" data-key="${key}"${answerAttr}><span class="mcq-key">${key}</span> ${content}</span>`
+  return `<span class="mcq-option" role="button" tabindex="0" data-columns="${columns}" data-key="${key}"${answerAttr}><span class="mcq-key">${key}</span> ${content}</span>`
 }
 
 /**
@@ -92,8 +92,11 @@ export function transformMcqOptions(source: string): string {
       // 四行齐全才视为一组选项，避免误伤正文里单独的 A. / B. 行
       if (options.length === OPTION_KEYS.length) {
         const answer = findAnswer(lines, index + OPTION_KEYS.length)
+        // 按整组选项中的最长项估算 A4 栏宽，汉字和全角标点按两个半角字符计。
+        const longest = Math.max(...options.map(({ content }) => content.replace(/[^\x20-\x7E]/gu, '  ').length))
+        const columns = longest <= 15 ? 4 : longest <= 36 ? 2 : 1
         for (const option of options) {
-          result.push(renderOption(option.key, option.content, answer))
+          result.push(renderOption(option.key, option.content, answer, columns))
         }
         index += OPTION_KEYS.length
         continue
@@ -105,4 +108,33 @@ export function transformMcqOptions(source: string): string {
   }
 
   return result.join('\n')
+}
+
+/** 真题按题号生成站内锚点，打印分页和网页定位都以整道题为单位。 */
+export function formatExamPaper(source: string): string {
+  // 题干中可能插入代码、表格和图。按整题分组，保留选项和答案间的兄弟关系。
+  const questions = source.replace(/^(\*\*(\d+)\.\*\* [\s\S]+?^::: details 查看答案\n[\s\S]+?^:::)[ \t]*$/gm, (_, body: string, number: string) => {
+    const type = Number(number) <= 40 ? 'choice' : 'written'
+    // 路由按目标坐标滚动，独立锚点可预留导航高度，不改变题目排版。
+    return `<section class="exam-${type}" data-question="${number}"><span id="q${number}" class="exam-anchor" aria-hidden="true"></span>\n\n${body}\n\n</section>\n`
+  })
+  return questions.replace(/^# (\d{4}) .+$/m, `$&
+
+<header class="exam-print-header">
+  <strong>$1 年全国硕士研究生招生考试</strong>
+  <strong>计算机学科专业基础（408）真题</strong>
+  <span>考试时间：180 分钟 &emsp; 满分：150 分</span>
+</header>
+
+<div class="exam-print-toolbar" role="group" aria-label="真题打印">
+  <div class="exam-print-toolbar-info">
+    <span class="exam-print-toolbar-title">打印本套真题</span>
+    <span class="exam-print-toolbar-desc">试题版仅含题目，解析版含答案与解析</span>
+  </div>
+  <div class="exam-print-toolbar-actions">
+    <button type="button" class="exam-print-button" data-exam-print-mode="questions">试题版</button>
+    <button type="button" class="exam-print-button" data-exam-print-mode="analysis">解析版</button>
+  </div>
+</div>
+`)
 }

@@ -1,4 +1,4 @@
-// 参考：https://theme-hope.vuejs.press/zh/guide/interface/code-theme.html
+// 代码高亮由 @142vip/vuepress 的 Shiki 配置统一管理，以下保留旧配色备查。
 
 // 浅色主题
 //ateliersulphurpool-light
@@ -10,10 +10,10 @@
 //material-light
 //one-light
 //vs
-$code-light-theme: 'coldark-cold';
+// $code-light-theme: 'coldark-cold';
 
 // 深色主题
-$code-dark-theme: 'atom-dark';
+// $code-dark-theme: 'atom-dark';
 
-// 主题色：蓝紫，与站点 Logo 及 408 品牌视觉保持一致
-$theme-color: #6184e8;
+// 四门科目共用学院蓝。单色不生成调色盘，明暗模式仍可切换。
+$theme-color: #455fca;

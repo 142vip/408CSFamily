@@ -19,9 +19,6 @@ export const siteOrigin = OPEN_SOURCE_ADDRESS.HOME_PAGE_DOMAIN_408.replace(/\/$/
  */
 export const siteBase = vipDocSite.getBase(pkg.name)
 
-/** 站点首页绝对地址 */
-export const homeUrl = new URL(siteBase || '/', `${siteOrigin}/`).href
-
 /** 本地开发端口，与 docker-compose.yaml 中宿主机 7200 端口保持一致 */
 export const siteDevPort = 7200
 
@@ -34,5 +31,5 @@ export const siteLogo = '/logo.png'
  */
 export const siteLogoDark = '/logo-dark.png'
 
-/** Open Graph / 社交平台分享图绝对地址 */
-export const siteLogoUrl = new URL(siteLogo, homeUrl).href
+/** 分享图始终指向主站，镜像站的部署前缀只用于站内资源 */
+export const siteLogoUrl = new URL(siteLogo, siteOrigin).href

@@ -5,14 +5,8 @@
     "moduleDetection": "force",
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
-    "baseUrl": ".",
     "module": "ESNext",
-    "moduleResolution": "node",
-    "paths": {
-      "@theme/*": [
-        ".vitepress/theme/*"
-      ]
-    },
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "typeRoots": [
       "./typings",

@@ -1,12 +1,6 @@
-import type { UserConfig } from '@vuepress/cli'
+import type { VipVuepressUserConfig } from '@142vip/vuepress'
 import { OPEN_SOURCE_AUTHOR } from '@142vip/open-source'
-import {
-  homeUrl,
-  siteDescription,
-  siteLogo,
-  siteLogoUrl,
-  siteTitle,
-} from './site'
+import { siteBase, siteLogo } from './site'
 
 /** 408 考研相关 SEO 关键词 */
 const siteKeywords = [
@@ -19,41 +13,15 @@ const siteKeywords = [
   '计算机网络',
   '考研笔记',
   '计算机基础',
-  '面试八股',
+  '408 历年真题',
 ].join(', ')
 
-/**
- * SEO 相关 head 标签（关键词、Open Graph、Twitter Card 等）
- */
-export const seoHead: NonNullable<UserConfig['head']> = [
-  ['meta', { name: 'description', content: siteDescription }],
+/** 每篇文章的摘要、规范地址和分享卡片交给主题生成，避免首页信息覆盖正文。 */
+export const siteHead: NonNullable<VipVuepressUserConfig['head']> = [
   ['meta', { name: 'keywords', content: siteKeywords }],
   ['meta', { name: 'author', content: OPEN_SOURCE_AUTHOR.name }],
-  ['meta', { name: 'robots', content: 'index,follow,max-image-preview:large' }],
-  ['meta', { name: 'googlebot', content: 'index,follow' }],
-  ['meta', { property: 'og:type', content: 'website' }],
-  ['meta', { property: 'og:site_name', content: siteTitle }],
-  ['meta', { property: 'og:title', content: siteTitle }],
-  ['meta', { property: 'og:description', content: siteDescription }],
-  ['meta', { property: 'og:url', content: homeUrl }],
-  ['meta', { property: 'og:image', content: siteLogoUrl }],
-  ['meta', { property: 'og:locale', content: 'zh_CN' }],
-  ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-  ['meta', { name: 'twitter:title', content: siteTitle }],
-  ['meta', { name: 'twitter:description', content: siteDescription }],
-  ['meta', { name: 'twitter:image', content: siteLogoUrl }],
-  ['link', { rel: 'canonical', href: homeUrl }],
-]
-
-/**
- * 站点 head 配置
- * - `seoHead`：搜索引擎与社交平台元信息
- * - `apple-touch-icon`：见 `.vuepress/public/`（favicon 由主题 `favicon` 统一注入，不在此重复写 link）
- * - 百度统计
- */
-export const siteHead: NonNullable<UserConfig['head']> = [
-  ...seoHead,
-  ['link', { rel: 'apple-touch-icon', href: siteLogo }],
+  ['meta', { name: 'robots', content: 'max-image-preview:large' }],
+  ['link', { rel: 'apple-touch-icon', href: `${siteBase}${siteLogo.slice(1)}` }],
   [
     'script',
     {},

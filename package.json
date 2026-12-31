@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.0.1-alpha.22",
   "packageManager": "pnpm@9.15.0",
-  "description": "研究生考试408考点、工作面试计算机基础知识合集",
+  "description": "计算机考研 408 复习笔记，按数据结构、计算机组成原理、操作系统、计算机网络整理考点与历年真题解析。",
   "authorInfo": {
     "name": "微信公众号：储凡",
     "email": "fairy_408@2925.com",
@@ -16,8 +16,8 @@
     "pnpm": "9.15.0"
   },
   "scripts": {
-    "dev": "npx vuepress dev",
-    "build": "npx vuepress build --clean-temp --clean-cache",
+    "dev": "vuepress dev",
+    "build": "vuepress build --clean-temp --clean-cache",
     "build:proxy": "NEED_PROXY=true vuepress build --clean-temp --clean-cache",
     "build:image": "./scripts/build-image",
     "ai": "npx fa ai --vip",
@@ -28,6 +28,6 @@
     "@142vip/fairy-cli": "0.0.3-alpha.44",
     "@142vip/open-source": "0.0.1-alpha.4",
     "@142vip/utils": "0.0.1-alpha.66",
-    "@142vip/vuepress": "0.0.1-alpha.32"
+    "@142vip/vuepress": "0.0.1-alpha.37"
   }
 }

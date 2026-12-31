@@ -1,14 +1,11 @@
-import { fileURLToPath } from 'node:url'
-import {
-  OPEN_SOURCE_ADDRESS,
-  OPEN_SOURCE_AUTHOR,
-} from '@142vip/open-source'
+import { OPEN_SOURCE_AUTHOR } from '@142vip/open-source'
 import {
   createVipViteBuildPlugin,
   defineVipVuepressConfig,
   getVipHopeTheme,
   handleImportCodePath,
 } from '@142vip/vuepress'
+import { isLinkWithProtocol } from 'vuepress/shared'
 import {
   copyrightHtmlStr,
   footerHtmlStr,
@@ -21,93 +18,92 @@ import {
   siteHead,
   siteLogo,
   siteLogoDark,
+  siteLogoUrl,
   siteOrigin,
   siteTitle,
 } from './.vuepress/config'
-import { transformMcqOptions } from './.vuepress/config/mcq'
+import { formatExamPaper, transformMcqOptions } from './.vuepress/config/mcq'
 
-/**
- * VuePress 站点配置
- *
- * 对齐 `@142vip/vuepress`（见 core-x `packages/vuepress`）：
- * - `locales` / `lang` / `bundler` 由 `defineVipVuepressConfig` 默认注入
- * - `author` / `docsDir` / `docsBranch` / `contributors` 由 `getVipHopeTheme` 默认注入
- * - 导航栏 / 侧边栏使用包内统一入口 `defineVipNavbarConfig` / `defineVipSidebarConfig`
- * - 站点 favicon 由主题 `favicon` 注入页头，不在 `head` 中重复写 link
- * - 开启主题 `print` 选项，桌面端 TOC 显示打印按钮（历年真题页另提供试题版 / 解析版打印）
- * - 大文档站 chunk 告警用包内 `createVipViteBuildPlugin`
- * - 文档路由依赖各 md 的 frontmatter `permalink`
- * - 侧边栏链接直接使用页面 permalink
- */
+// 站点只收录公开的笔记和路线，内部记录不进入搜索和站点地图。
 export default defineVipVuepressConfig({
   base: siteBase,
-  // 客户端脚本：选择题点击作答与正误对比
-  clientConfigFile: fileURLToPath(new URL('./.vuepress/client.ts', import.meta.url)),
   title: siteTitle,
   description: siteDescription,
   port: siteDevPort,
   pagePatterns: [
     'docs/**/*.md',
+    '!docs/CHANGELOG.md',
     'learning-path/**/*.md',
-    '!node_modules',
-    '!.vuepress',
-    '!code/**',
+    '!learning-path/exam-audit/**',
   ],
   head: siteHead,
-  plugins: [
-    createVipViteBuildPlugin(),
-  ],
-  // 选择题选项预处理：生成可点击的选项结构并绑定答案
+  plugins: [createVipViteBuildPlugin()],
+  // .vuepress/client.ts 由站点自动加载，负责作答和打印交互。
   extendsMarkdown: (md) => {
     md.core.ruler.before('normalize', 'mcq-options', (state) => {
       state.src = transformMcqOptions(state.src)
     })
+    // 只处理年份页，章节里的同题练习不需要卷首和打印入口。
+    md.core.ruler.before('block', 'exam-print', (state) => {
+      if (state.env.frontmatter?.containerClass === 'exam-paper')
+        state.src = formatExamPaper(state.src)
+    })
   },
   markdown: {
+    // 正文用站内永久地址，子路径部署时由路由统一补 base。
+    links: { isExternal: isLinkWithProtocol },
     importCode: {
       handleImportPath: handleImportCodePath([
         ['@code', 'code'],
         ['@ds', 'code/ds'],
-        ['~', ''],
       ]),
     },
     headers: {
       level: [2, 3, 4],
     },
   },
-  // 主题配置
   theme: getVipHopeTheme({
-    // 导航栏
     navbar: navbarConfig,
-    // 侧边栏
     sidebar: sidebarConfig,
+    // 阅读页只显示最近更新时间，开发预览和正式站都不展示提交记录。
+    editLink: false,
+    contributors: false,
+    changelog: false,
     navbarLayout: {
-      start: ['Brand'],
       center: ['Links'],
-      end: ['Language', 'Outlook', 'Repo', 'Search'],
+      end: ['Search'],
     },
     logo: siteLogo,
     logoDark: siteLogoDark,
-    // 站点图标（.vuepress/public/favicon.ico），由主题注入页头
-    favicon: '/favicon.ico',
     hostname: siteOrigin,
-    // 主题打印按钮（TOC 顶部），历年真题页由自定义工具栏提供双版本打印
-    print: true,
-    // 页脚
     footer: footerHtmlStr,
-    // 版权
     copyright: copyrightHtmlStr,
-    // 仓库 142vip/408CSFamily
-    repo: `${OPEN_SOURCE_ADDRESS.GITHUB_ORGANIZATION_NAME}/${pkg.name}`,
-    docsRepo: OPEN_SOURCE_ADDRESS.GITHUB_REPO_408,
     plugins: {
+      seo: {
+        canonical: page => page.path === '/404.html' ? null : new URL(page.path, siteOrigin).href,
+        fallBackImage: siteLogoUrl,
+      },
+      // 正文索引随开发服务自动更新，保留主题内置的中文提示。
+      slimsearch: {
+        indexContent: true,
+        locales: { '/': { placeholder: '搜索考点、题干或年份' } },
+      },
       watermark: {
         enabled: true,
         watermarkOptions: {
           content: OPEN_SOURCE_AUTHOR.name,
+          globalAlpha: 0.09,
+          fontColor: '#5b6b85',
         },
       },
     },
+  }, {
+    // 生产构建额外清理正文和页面数据中的私有仓库链接。
+    closedSource: true,
+    table: { header: true, align: 'center' },
+    business: { confirmExternal: true },
+    // 阅读页仅保留联系作者、外观切换和回顶。
+    dock: { columns: false },
   }),
 }, {
   appBuildLog: { version: pkg.version },

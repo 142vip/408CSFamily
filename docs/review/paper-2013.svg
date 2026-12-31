@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="125" viewBox="0 0 480 125" role="img" aria-labelledby="title">
+  <title id="title">一级页表的索引</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="125" style="fill:var(--paper);stroke:none"/>
+  <text x="157.5" y="38" font-size="16" class="">20 位</text>
+  <rect x="20" y="55" width="275" height="48" class="plain"/>
+  <text x="157.5" y="84.66666666666667" font-size="17" class="">虚页号</text>
+  <text x="377.5" y="38" font-size="16" class="">12 位</text>
+  <rect x="295" y="55" width="165" height="48" class="selected"/>
+  <text x="377.5" y="84.66666666666667" font-size="17" class="ink">页内偏移</text>
+</svg>

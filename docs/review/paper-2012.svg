@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="169" viewBox="0 0 480 169" role="img" aria-labelledby="title">
+  <title id="title">两条链表从同一结点开始共享后缀</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="169" style="fill:var(--paper);stroke:none"/>
+  <circle cx="48" cy="42" r="19" class="plain"/>
+  <text x="48" y="48" font-size="18" class="">A</text>
+  <path d="M69 42H121" class="hi" marker-end="url(#a)"/>
+  <circle cx="143" cy="42" r="19" class="plain"/>
+  <text x="143" y="48" font-size="18" class="">B</text>
+  <circle cx="143" cy="128" r="19" class="plain"/>
+  <text x="143" y="134" font-size="18" class="">D</text>
+  <path d="M164 42L259 78" class="hi" marker-end="url(#a)"/>
+  <path d="M164 128L259 92" class="hi" marker-end="url(#a)"/>
+  <circle cx="280" cy="85" r="19" class="selected"/>
+  <text x="280" y="91" font-size="18" class="ink">C</text>
+  <path d="M301 85H374" class="hi" marker-end="url(#a)"/>
+  <circle cx="395" cy="85" r="19" class="selected"/>
+  <text x="395" y="91" font-size="18" class="ink">E</text>
+  <path d="M143 64V106" class="dash" />
+</svg>

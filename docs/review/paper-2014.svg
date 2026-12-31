@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="215" viewBox="0 0 480 215" role="img" aria-labelledby="title">
+  <title id="title">从 R1 到 R4 的两条候选路径</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="215" style="fill:var(--paper);stroke:none"/>
+  <path d="M54 107L238 179L421 107" class="" />
+  <path d="M54 107L238 35L421 107" class="hi" />
+  <circle cx="54" cy="107" r="19" class="plain"/>
+  <text x="54" y="113" font-size="18" class="">R1</text>
+  <circle cx="238" cy="35" r="19" class="selected"/>
+  <text x="238" y="41" font-size="18" class="ink">R2</text>
+  <circle cx="238" cy="179" r="19" class="plain"/>
+  <text x="238" y="185" font-size="18" class="">R3</text>
+  <circle cx="421" cy="107" r="19" class="plain"/>
+  <text x="421" y="113" font-size="18" class="">R4</text>
+  <text x="136" y="49" font-size="18" class="ink">3</text>
+  <text x="343" y="49" font-size="18" class="ink">4</text>
+  <text x="134" y="169" font-size="18" class="">2</text>
+  <text x="349" y="169" font-size="18" class="">6</text>
+</svg>

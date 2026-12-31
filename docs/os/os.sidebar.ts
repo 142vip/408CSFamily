@@ -1,12 +1,13 @@
-import { defineVipSidebarConfig } from '@142vip/vuepress'
+import type { SidebarArrayOptions } from '@142vip/vuepress'
 
 /**
  * 操作系统
  */
-export const OsSidebar = defineVipSidebarConfig([
+export const OsSidebar = [
   {
     text: '系统概述',
-    collapsible: false,
+    icon: 'lucide:monitor-cog',
+    collapsible: true,
     children: [
       { text: '引论', link: '/os/system-introduce/os-intro.html' },
       { text: '发展和分类', link: '/os/system-introduce/development-class.html' },
@@ -16,6 +17,7 @@ export const OsSidebar = defineVipSidebarConfig([
   },
   {
     text: '进程管理',
+    icon: 'lucide:workflow',
     children: [
       { text: '进程和线程', link: '/os/processes-manage/processes-thread.html' },
       { text: '处理机调度', link: '/os/processes-manage/cpu-dispatch.html' },
@@ -26,6 +28,7 @@ export const OsSidebar = defineVipSidebarConfig([
   },
   {
     text: '内存管理',
+    icon: 'lucide:memory-stick',
     children: [
       { text: '引论', link: '/os/memory-manage/base-concept.html' },
       { text: '虚拟内存', link: '/os/memory-manage/virtual-memory.html' },
@@ -34,6 +37,7 @@ export const OsSidebar = defineVipSidebarConfig([
   },
   {
     text: '文件管理',
+    icon: 'lucide:folder-open',
     children: [
       { text: '基本概念', link: '/os/file-manage/base-concept.html' },
       { text: '文件系统', link: '/os/file-manage/file-system.html' },
@@ -43,6 +47,7 @@ export const OsSidebar = defineVipSidebarConfig([
   },
   {
     text: '输入、输出管理',
+    icon: 'lucide:arrow-left-right',
     children: [
       { text: '基本概述', link: '/os/in-out/base-concept.html' },
       { text: '核心子系统', link: '/os/in-out/core-subsystem.html' },
@@ -50,4 +55,4 @@ export const OsSidebar = defineVipSidebarConfig([
       { text: '一些总结', link: '/os/in-out/summary.html' },
     ],
   },
-])
+] satisfies SidebarArrayOptions

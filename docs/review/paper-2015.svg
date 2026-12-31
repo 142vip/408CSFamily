@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="210" viewBox="0 0 480 210" role="img" aria-labelledby="title">
+  <title id="title">从 0 出发经过两条边到 3</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="210" style="fill:var(--paper);stroke:none"/>
+  <path d="M52 105L240 32L428 105L240 178Z M52 105H428" class="" />
+  <circle cx="52" cy="105" r="19" class="plain"/>
+  <text x="52" y="111" font-size="18" class="">0</text>
+  <circle cx="428" cy="105" r="19" class="plain"/>
+  <text x="428" y="111" font-size="18" class="">3</text>
+  <circle cx="240" cy="32" r="19" class="selected"/>
+  <text x="240" y="38" font-size="18" class="ink">1</text>
+  <circle cx="240" cy="105" r="19" class="selected"/>
+  <text x="240" y="111" font-size="18" class="ink">2</text>
+  <circle cx="240" cy="178" r="19" class="selected"/>
+  <text x="240" y="184" font-size="18" class="ink">4</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="451" viewBox="0 0 480 451" role="img" aria-labelledby="title">
+  <title id="title">卫星链路首帧的往返时序</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="451" style="fill:var(--paper);stroke:none"/>
+  <text x="108" y="26" font-size="18" class="">发送端</text>
+  <text x="374" y="26" font-size="18" class="">接收端</text>
+  <path d="M108 40v383.40000000000003M374 40v383.40000000000003" class="" />
+  <path d="M108 45L374 203.4" class="hi" marker-end="url(#a)"/>
+  <path d="M108 84.6L374 243" class="hi" marker-end="url(#a)"/>
+  <text x="49" y="52" font-size="18" class="">0 ms</text>
+  <text x="49" y="90.6" font-size="18" class="">60 ms</text>
+  <text x="420" y="209.4" font-size="18" class="">240 ms</text>
+  <text x="420" y="249" font-size="18" class="">300 ms</text>
+  <text x="253" y="109.2" font-size="18" class="">首比特</text>
+  <text x="231" y="188.8" font-size="18" class="">末比特</text>
+  <path d="M374 243L108 401.4" class="hi" marker-end="url(#a)"/>
+  <text x="53" y="406.4" font-size="18" class="">540 ms</text>
+  <text x="315" y="349.04" font-size="18" class="ink">确认</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="211" viewBox="0 0 480 211" role="img" aria-labelledby="title">
+  <title id="title">文件最后一段与确认的到达时刻</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="211" style="fill:var(--paper);stroke:none"/>
+  <text x="96" y="25" font-size="18" class="">客户端 C</text>
+  <text x="375" y="25" font-size="18" class="">服务器 S</text>
+  <path d="M96 34V196M375 34V196" class="" />
+  <path d="M96 46L375 115" class="hi" marker-end="url(#a)"/>
+  <path d="M375 115L96 183" class="hi" marker-end="url(#a)"/>
+  <text x="49" y="52" font-size="18" class="">15 ms</text>
+  <text x="427" y="121" font-size="18" class="">17.5 ms</text>
+  <text x="49" y="189" font-size="18" class="">20 ms</text>
+  <text x="263" y="64" font-size="18" class="">最后一段</text>
+  <text x="263" y="179" font-size="18" class="">ACK</text>
+</svg>

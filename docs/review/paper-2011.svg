@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="272" viewBox="0 0 480 272" role="img" aria-labelledby="title">
+  <title id="title">严格上三角矩阵按行压缩后的数组下标</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="272" style="fill:var(--paper);stroke:none"/>
+  <text x="48" y="44" font-size="18" class="">行 0</text>
+  <rect x="154" y="20" width="59" height="36" class="plain"/>
+  <text x="183.5" y="44" font-size="18" class="">0</text>
+  <rect x="213" y="20" width="59" height="36" class="plain"/>
+  <text x="242.5" y="44" font-size="18" class="">1</text>
+  <rect x="272" y="20" width="59" height="36" class="plain"/>
+  <text x="301.5" y="44" font-size="18" class="">2</text>
+  <rect x="331" y="20" width="59" height="36" class="plain"/>
+  <text x="360.5" y="44" font-size="18" class="">3</text>
+  <rect x="390" y="20" width="59" height="36" class="plain"/>
+  <text x="419.5" y="44" font-size="18" class="">4</text>
+  <text x="48" y="84" font-size="18" class="">行 1</text>
+  <rect x="213" y="60" width="59" height="36" class="plain"/>
+  <text x="242.5" y="84" font-size="18" class="">5</text>
+  <rect x="272" y="60" width="59" height="36" class="plain"/>
+  <text x="301.5" y="84" font-size="18" class="">6</text>
+  <rect x="331" y="60" width="59" height="36" class="plain"/>
+  <text x="360.5" y="84" font-size="18" class="">7</text>
+  <rect x="390" y="60" width="59" height="36" class="plain"/>
+  <text x="419.5" y="84" font-size="18" class="">8</text>
+  <text x="48" y="124" font-size="18" class="">行 2</text>
+  <rect x="272" y="100" width="59" height="36" class="selected"/>
+  <text x="301.5" y="124" font-size="18" class="">9</text>
+  <rect x="331" y="100" width="59" height="36" class="plain"/>
+  <text x="360.5" y="124" font-size="18" class="">10</text>
+  <rect x="390" y="100" width="59" height="36" class="plain"/>
+  <text x="419.5" y="124" font-size="18" class="">11</text>
+  <text x="48" y="164" font-size="18" class="">行 3</text>
+  <rect x="331" y="140" width="59" height="36" class="plain"/>
+  <text x="360.5" y="164" font-size="18" class="">12</text>
+  <rect x="390" y="140" width="59" height="36" class="plain"/>
+  <text x="419.5" y="164" font-size="18" class="">13</text>
+  <text x="48" y="204" font-size="18" class="">行 4</text>
+  <rect x="390" y="180" width="59" height="36" class="plain"/>
+  <text x="419.5" y="204" font-size="18" class="">14</text>
+  <text x="240" y="244" font-size="16">第 5 行没有需要存储的元素</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="194" viewBox="0 0 480 194" role="img" aria-labelledby="title">
+  <title id="title">从 S 到 T 的反例</title>
+  <style>
+    svg { --ink:#243041; --paper:#fff; --accent:#155999; --tone:#e8f2fa; }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e1e8f0; --paper:#1c232d; --accent:#96ccff; --tone:#233d53; } }
+    path,rect,circle { stroke:var(--ink); stroke-width:1.5; fill:none; }
+    text { font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; }
+    .plain { fill:var(--paper); }
+    .selected { fill:var(--tone); stroke:var(--accent); }
+    .ink { fill:var(--accent); font-weight:600; }
+    .hi { stroke:var(--accent); stroke-width:2; }
+    .dash { stroke-dasharray:5 4; }
+  </style>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="var(--accent)"/></marker></defs>
+  <rect width="480" height="194" style="fill:var(--paper);stroke:none"/>
+  <path d="M57 138L240 34L423 138" class="" />
+  <path d="M57 138H423" class="hi" />
+  <circle cx="57" cy="138" r="19" class="plain"/>
+  <text x="57" y="144" font-size="18" class="">S</text>
+  <circle cx="240" cy="34" r="19" class="plain"/>
+  <text x="240" y="40" font-size="18" class="">A</text>
+  <circle cx="423" cy="138" r="19" class="plain"/>
+  <text x="423" y="144" font-size="18" class="">T</text>
+  <text x="132" y="75" font-size="18" class="">1</text>
+  <text x="345" y="75" font-size="18" class="">4</text>
+  <text x="240" y="167" font-size="18" class="ink">2</text>
+</svg>
